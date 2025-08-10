@@ -1,21 +1,20 @@
 /*
- * ------------------------------------------------------------
- * IMPORTANT: The contents of this file are auto-generated.
- *
- * This file may be updated by the Shopify admin language editor
- * or related systems. Please exercise caution as any changes
- * made to this file may be overwritten.
- * ------------------------------------------------------------
- */
+* ------------------------------------------------------------
+* IMPORTANT: The contents of this file are auto-generated.
+*
+* This file may be updated by the Shopify admin language editor
+* or related systems. Please exercise caution as any changes
+* made to this file may be overwritten.
+* ------------------------------------------------------------
+*/
 {
   "accessibility": {
-    "account": "Open account menu",
+    "account": "Account",
     "cart": "Cart",
     "cart_count": "Total items in cart",
     "close_dialog": "Close dialog",
     "country_region": "Country/Region",
     "country_results_count": "{{ count }} results",
-    "decrease_quantity": "Decrease quantity",
     "discount": "Apply a discount code",
     "discount_applied": "Applied discount code: {{ code }}",
     "filters": "Filters",
@@ -23,20 +22,14 @@
       "one": "{{ count }} filter applied",
       "other": "{{ count }} filters applied"
     },
-    "increase_quantity": "Increase quantity",
     "inventory_status": "Inventory status",
-    "localization_region_and_language": "Open region and language selector",
     "menu": "Menu",
-    "nested_product": "{{ product_title }} for {{ parent_title }}",
     "new_window": "Opens in a new window.",
-    "open_cart_drawer": "Open cart",
-    "open_search_modal": "Open search",
-    "quantity": "Quantity",
+    "open_cart_drawer": "Open cart drawer",
     "pause_video": "Pause video",
     "play_model": "Play 3D model",
     "play_video": "Play video",
     "loading_product_recommendations": "Loading product recommendations",
-    "rating": "Rating of this product is {{ rating }} out of 5",
     "remove_item": "Remove {{ title}}",
     "reset_search": "Reset search",
     "scroll_to": "Scroll to {{ title }}",
@@ -50,8 +43,7 @@
     "slideshow_pause": "Pause slideshow",
     "slideshow_play": "Play slideshow",
     "slideshow_previous": "Previous slide",
-    "unit_price": "Unit price",
-    "find_country": "Find country"
+    "unit_price": "Unit price"
   },
   "actions": {
     "add": "Add",
@@ -63,6 +55,7 @@
     "clear": "Clear",
     "clear_all": "Clear all",
     "close": "Close",
+    // Continue shopping link on the cart page which takes the user back to a collection page
     "continue_shopping": "Continue shopping",
     "enter_password": "Enter password",
     "log_in_html": "Have an account? <a href=\"{{ link }}\">Log in</a> to check out faster.",
@@ -71,7 +64,6 @@
     "open_image_in_full_screen": "Open image in full screen",
     "remove": "Remove",
     "remove_discount": "Remove discount {{ code }}",
-    "show_all_options": "Show all options",
     "see_items": {
       "one": "See {{ count }} item",
       "other": "See {{ count }} items"
@@ -89,8 +81,7 @@
     "enter_using_password": "Enter using password",
     "sign_up": "Sign up",
     "submit": "Submit",
-    "view_store_information": "View store information",
-    "sort": "Sort"
+    "view_store_information": "View store information"
   },
   "blocks": {
     "contact_form": {
@@ -109,13 +100,48 @@
     "filter": "Filter",
     "load_video": "Load video: {{ description }}",
     "sold_out": "Sold out",
-    "payment_methods": "Payment methods",
     "unit_price": {
-      "per_item": {},
-      "per_unit": {},
-      "per_unit_accessibility": {},
-      "unit": {}
-    }
+      "per_item": {
+        "single": "{{price}} each",
+        "one": "{{price}} per {{count}} item",
+        "other": "{{price}} per {{count}} items"
+      },
+      "per_unit": {
+        "single": "{{price}}/{{unit}}",
+        "one": "{{price}}/{{count}}{{unit}}",
+        "other": "{{price}}/{{count}}{{unit}}"
+      },
+      "per_unit_accessibility": {
+        "single": "{{price}} per {{unit}}",
+        "one": "{{price}} per {{count}}{{unit}}",
+        "other": "{{price}} per {{count}}{{unit}}"
+      },
+      "unit": {
+        "mg": "mg",
+        "g": "g",
+        "kg": "kg",
+        "ml": "ml",
+        "cl": "cl",
+        "l": "L",
+        "m3": "m³",
+        "mm": "mm",
+        "cm": "cm",
+        "m": "m",
+        "m2": "m²",
+        "oz": "oz",
+        "lb": "lb",
+        "floz": "fl oz",
+        "pt": "pt",
+        "qt": "qt",
+        "gal": "gal",
+        "in": "in",
+        "ft": "ft",
+        "yd": "yd",
+        "ft2": "ft²",
+        "item": "item"
+      }
+    },
+    "payment_methods": "Payment methods"
   },
   "blogs": {
     "article": {
@@ -138,7 +164,6 @@
     }
   },
   "content": {
-    "discount": "Discount",
     "account_title": "Account",
     "account_title_personalized": "Hi {{ first_name }}",
     "account_orders": "Orders",
@@ -193,19 +218,20 @@
     "pickup_available_in": "Pickup available, {{ pickup_time }}",
     "pickup_not_available": "Pickup currently not available",
     "pickup_ready_in": "{{ pickup_time }}",
-    "powered_by": "This shop will be powered by",
     "price": "Price",
     "price_compare_at": "Compare at price",
     "price_from": "From {{ price }}",
     "price_regular": "Regular price",
     "price_sale": "Sale price",
-    "price_filter_html": "The highest price is {{ price }}",
+    "price_filter": "The highest price is {{ price }}",
     "product_image": "Product image",
     "product_information": "Product information",
     "product_total": "Product total",
     "product_badge_sold_out": "Sold out",
     "product_badge_sale": "Sale",
     "product_card_placeholder": "Product title",
+    "quick_add": "Quick Add",
+    "quick_add_info": "Control whether the quick add-to-cart button is displayed on this product card",
     "placeholder_image": "Placeholder image",
     "quantity": "Quantity",
     "recently_viewed_products": "Recently viewed",
@@ -232,7 +258,6 @@
     "seller_note": "Special instructions",
     "shipping_policy": "Shipping calculated at checkout.",
     "shipping_policy_html": "<a href=\"{{ link }}\">Shipping</a> calculated at checkout.",
-    "store_owner_link_html": "Are you the store owner? <a href=\"{{ link }}\">Log in here</a>",
     "taxes_at_checkout_shipping_at_checkout_with_policy_html": "Taxes, discounts and <a href=\"{{ link }}\">shipping</a> calculated at checkout.",
     "taxes_at_checkout_shipping_at_checkout_with_policy_without_discounts_html": "Taxes and <a href=\"{{ link }}\">shipping</a> calculated at checkout.",
     "taxes_at_checkout_shipping_at_checkout_without_policy": "Taxes, discounts and shipping calculated at checkout.",
@@ -248,9 +273,7 @@
     "your_cart_is_empty": "Your cart is empty",
     "product_count": "Product count",
     "errors": "Errors",
-    "wrong_password": "Wrong password",
-    "quick_add": "Quick Add",
-    "quick_add_info": "Control whether the quick add-to-cart button is displayed on this product card"
+    "wrong_password": "Wrong password"
   },
   "fields": {
     "separator": "to"
