@@ -27,45 +27,10 @@
       "error_heading": "Pas het volgende aan:"
     },
     "unit_price": {
-      "per_item": {
-        "single": "{{price}} per stuk",
-        "one": "{{price}} per {{count}} artikel",
-        "other": "{{price}} per {{count}} artikelen"
-      },
-      "per_unit": {
-        "single": "{{price}}/{{unit}}",
-        "one": "{{price}}/{{count}}{{unit}}",
-        "other": "{{price}}/{{count}}{{unit}}"
-      },
-      "per_unit_accessibility": {
-        "single": "{{price}} per {{unit}}",
-        "one": "{{price}} per {{count}}{{unit}}",
-        "other": "{{price}} per {{count}}{{unit}}"
-      },
-      "unit": {
-        "mg": "mg",
-        "g": "g",
-        "kg": "kg",
-        "ml": "ml",
-        "cl": "cl",
-        "l": "l",
-        "m3": "m³",
-        "mm": "mm",
-        "cm": "cm",
-        "m": "m",
-        "m2": "m²",
-        "oz": "oz",
-        "lb": "lb",
-        "floz": "fl oz",
-        "pt": "pt",
-        "qt": "qt",
-        "gal": "gal",
-        "in": "in",
-        "ft": "ft",
-        "yd": "yd",
-        "ft2": "ft²",
-        "item": "artikel"
-      }
+      "per_item": {},
+      "per_unit": {},
+      "per_unit_accessibility": {},
+      "unit": {}
     }
   },
   "accessibility": {
@@ -91,7 +56,7 @@
       "one": "{{ count }} filter toegepast",
       "other": "{{ count }} filters toegepast"
     },
-    "account": "Account",
+    "account": "Accountmenu openen",
     "cart": "Winkelwagen",
     "cart_count": "Totaal aantal artikelen in winkelwagen",
     "menu": "Menu",
@@ -101,9 +66,17 @@
     "loading_product_recommendations": "Productaanbevelingen laden",
     "discount": "Kortingscode toepassen",
     "discount_applied": "Toegepaste kortingscode: {{ code }}",
-    "open_cart_drawer": "Winkelwagenoptie openen",
+    "open_cart_drawer": "Winkelwagen openen",
     "inventory_status": "Voorraadstatus",
-    "pause_video": "Video pauzeren"
+    "pause_video": "Video pauzeren",
+    "find_country": "Land zoeken",
+    "localization_region_and_language": "Regio- en taalkiezer openen",
+    "open_search_modal": "Zoeken openen",
+    "decrease_quantity": "Aantal verlagen",
+    "increase_quantity": "Aantal verhogen",
+    "quantity": "Aantal",
+    "rating": "Beoordeling van dit product is {{ rating }} van 5",
+    "nested_product": "{{ product_title }} voor {{ parent_title }}"
   },
   "actions": {
     "add_to_cart": "Aan winkelwagen toevoegen",
@@ -140,7 +113,9 @@
     "apply": "Toepassen",
     "sign_in_options": "Andere inlogopties",
     "sign_up": "Aanmelden",
-    "open_image_in_full_screen": "Afbeelding openen in volledig scherm"
+    "open_image_in_full_screen": "Afbeelding openen in volledig scherm",
+    "sort": "Sorteren",
+    "show_all_options": "Alle opties tonen"
   },
   "content": {
     "reviews": "recensies",
@@ -157,6 +132,7 @@
     "seller_note": "Speciale instructies",
     "cart_subtotal": "Subtotaal",
     "discounts": "Kortingen",
+    "discount": "Korting",
     "duties_and_taxes_included_shipping_at_checkout_with_policy_html": "Douanerechten en belastingen inbegrepen. Kortingen en <a href=\"{{ link }}\">verzending</a> worden bij de checkout berekend.",
     "duties_and_taxes_included_shipping_at_checkout_without_policy": "Douanerechten en belastingen inbegrepen. Kortingen en verzending worden bij de checkout berekend.",
     "taxes_included_shipping_at_checkout_with_policy_html": "Belastingen inbegrepen. Kortingen en <a href=\"{{ link }}\">verzending</a> worden bij de checkout berekend.",
@@ -215,7 +191,7 @@
     "featured_products": "Uitgelichte producten",
     "filters": "Filters",
     "no_products_found": "Geen producten gevonden.",
-    "price_filter": "De hoogste prijs is {{ price }}",
+    "price_filter_html": "De hoogste prijs is {{ price }}",
     "use_fewer_filters_html": "Probeer minder filters te gebruiken of <a class=\"{{ class }}\" href=\"{{ link }}\">wis alle filters</a>.",
     "blog_details_separator": "|",
     "read_more": "Meer informatie...",
@@ -248,7 +224,11 @@
       "one": "{{ count }} over",
       "other": "{{ count }} over"
     },
-    "shipping_policy": "Verzendkosten worden berekend bij de checkout."
+    "shipping_policy": "Verzendkosten worden berekend bij de checkout.",
+    "shipping_discount_error": "Verzendkortingen worden bij de checkout getoond nadat het adres is ingevoerd",
+    "discount_code_error": "Kortingscode kan niet worden toegepast op je winkelwagen",
+    "powered_by": "Deze winkel wordt mogelijk gemaakt door",
+    "store_owner_link_html": "Ben jij de winkeleigenaar? <a href=\"{{ link }}\">Log hier in</a>"
   },
   "gift_cards": {
     "issued": {

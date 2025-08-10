@@ -27,48 +27,10 @@
       "error_heading": "Ajuste o seguinte:"
     },
     "unit_price": {
-      "per_item": {
-        "single": "{{price}} cada",
-        "one": "{{price}} por {{count}} item",
-        "other": "{{price}} por {{count}} itens",
-        "many": "{{price}} por {{count}} itens"
-      },
-      "per_unit": {
-        "single": "{{price}}/{{unit}}",
-        "one": "{{price}}/{{count}}{{unit}}",
-        "other": "{{price}}/{{count}}{{unit}}",
-        "many": "{{price}}/{{count}}{{unit}}"
-      },
-      "per_unit_accessibility": {
-        "single": "{{price}} por {{unit}}",
-        "one": "{{price}} por {{count}}{{unit}}",
-        "other": "{{price}} por {{count}}{{unit}}",
-        "many": "{{price}} por {{count}}{{unit}}"
-      },
-      "unit": {
-        "mg": "mg",
-        "g": "g",
-        "kg": "kg",
-        "ml": "ml",
-        "cl": "cl",
-        "l": "L",
-        "m3": "m³",
-        "mm": "mm",
-        "cm": "cm",
-        "m": "m",
-        "m2": "m²",
-        "oz": "oz",
-        "lb": "lb",
-        "floz": "fl oz",
-        "pt": "pt",
-        "qt": "qt",
-        "gal": "gal",
-        "in": "in",
-        "ft": "ft",
-        "yd": "yd",
-        "ft2": "ft²",
-        "item": "item"
-      }
+      "per_item": {},
+      "per_unit": {},
+      "per_unit_accessibility": {},
+      "unit": {}
     }
   },
   "accessibility": {
@@ -95,7 +57,7 @@
       "other": "{{ count }} filtros aplicados",
       "many": "{{ count }} filtros aplicados"
     },
-    "account": "Conta",
+    "account": "Abrir menu da conta",
     "cart": "Carrinho",
     "cart_count": "Total de itens no carrinho",
     "menu": "Menu",
@@ -105,9 +67,17 @@
     "loading_product_recommendations": "Carregando recomendações de produtos",
     "discount": "Aplicar um código de desconto",
     "discount_applied": "Código de desconto aplicado: {{ code }}",
-    "open_cart_drawer": "Abrir carrinho de compras deslizante",
+    "open_cart_drawer": "Abrir carrinho",
     "inventory_status": "Status do estoque",
-    "pause_video": "Pausar o vídeo"
+    "pause_video": "Pausar o vídeo",
+    "find_country": "Localizar o país",
+    "localization_region_and_language": "Abrir seletor de região e idioma",
+    "open_search_modal": "Abrir pesquisa",
+    "decrease_quantity": "Diminuir a quantidade",
+    "increase_quantity": "Aumentar a quantidade",
+    "rating": "A classificação deste produto é {{ rating }} de 5",
+    "quantity": "Quantidade",
+    "nested_product": "{{ product_title }} para {{ parent_title }}"
   },
   "actions": {
     "add_to_cart": "Adicionar ao carrinho",
@@ -145,7 +115,9 @@
     "apply": "Aplicar",
     "sign_in_options": "Outras opções de login",
     "sign_up": "Criar conta",
-    "open_image_in_full_screen": "Abrir imagem em tela cheia"
+    "open_image_in_full_screen": "Abrir imagem em tela cheia",
+    "sort": "Classificar",
+    "show_all_options": "Mostrar todas as opções"
   },
   "content": {
     "reviews": "avaliações",
@@ -158,6 +130,7 @@
     "seller_note": "Instruções especiais",
     "cart_subtotal": "Subtotal",
     "discounts": "Descontos",
+    "discount": "Desconto",
     "duties_and_taxes_included_shipping_at_checkout_with_policy_html": "Tributos de importação e outros tributos incluídos. Descontos e <a href=\"{{ link }}\">frete</a> calculados no checkout.",
     "duties_and_taxes_included_shipping_at_checkout_without_policy": "Tributos de importação e outros tributos incluídos. Descontos e frete calculados no checkout.",
     "taxes_included_shipping_at_checkout_with_policy_html": "Tributos incluídos. Descontos e <a href=\"{{ link }}\">frete</a> calculados no checkout.",
@@ -223,7 +196,7 @@
     "price_from": "A partir de {{ price }}",
     "use_fewer_filters_html": "Tente usar menos filtros ou <a class=\"{{ class }}\" href=\"{{ link }}\">limpar tudo</a>.",
     "filters": "Filtros",
-    "price_filter": "O maior preço é {{ price }}",
+    "price_filter_html": "O maior preço é {{ price }}",
     "read_more": "Leia mais...",
     "blog_details_separator": "|",
     "account_title": "Conta",
@@ -255,7 +228,12 @@
       "one": "Tempo restante: {{ count }}",
       "other": "Tempo restante: {{ count }}",
       "many": "Tempo restante: {{ count }}"
-    }
+    },
+    "powered_by": "Esta loja terá a tecnologia da",
+    "store_owner_link_html": "Você é titular da loja? <a href=\"{{ link }}\">Faça login aqui</a>",
+    "shipping_discount_error": "Os descontos no frete são exibidos no checkout após a adição de um endereço.",
+    "discount_code_error": "O código de desconto não pode ser aplicado ao seu carrinho.",
+    "shipping_policy": "Frete calculado no checkout."
   },
   "gift_cards": {
     "issued": {

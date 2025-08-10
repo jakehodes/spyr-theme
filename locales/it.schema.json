@@ -9,6 +9,7 @@
  */
 {
   "names": {
+    "404": "404",
     "borders": "Bordi",
     "collapsible_row": "Riga comprimibile",
     "colors": "Colori",
@@ -50,9 +51,9 @@
     "contact_form": "Modulo di contatto",
     "featured_product": "Prodotti in evidenza",
     "icons_with_text": "Icone con testo",
-    "products_carousel": "Elenco dei prodotti: carosello",
-    "products_grid": "Elenco dei prodotti: griglia",
-    "product_list": "Elenco dei prodotti",
+    "products_carousel": "Collezione in evidenza: Carosello",
+    "products_grid": "Collezione in evidenza: Griglia",
+    "product_list": "Collezione in evidenza",
     "spacer": "Spaziatore",
     "accelerated_checkout": "Check-out veloce",
     "accordion": "Accordion",
@@ -126,7 +127,6 @@
     "search_input": "Input di ricerca",
     "search_results": "Risultati della ricerca",
     "read_only": "Sola lettura",
-    "404": "404",
     "collection_title": "Titolo della collezione",
     "collections_bento": "Elenco delle collezioni: Bento",
     "collections_carousel": "Elenco delle collezioni: carosello",
@@ -156,7 +156,6 @@
     "editorial": "Editoriale",
     "editorial_jumbo_text": "Editoriale: testo Jumbo",
     "hero_marquee": "Hero: Marquee",
-    "hero_large_logo": "Hero: Logo grande",
     "input_fields": "Campi di inserimento",
     "local_pickup": "Ritiro locale",
     "page": "Pagina",
@@ -165,11 +164,15 @@
     "policy_list": "Link alle informative",
     "prices": "Prezzi",
     "product_list_button": "Pulsante Visualizza tutto",
-    "products_editorial": "Elenco dei prodotti: editoriale",
+    "products_editorial": "Collezione in evidenza: Editoriale",
     "social_link": "Link ai social",
     "split_showcase": "Split Showcase",
     "variant_pickers": "Selettori di varianti",
-    "pills": "A pillole"
+    "pills": "A pillole",
+    "large_logo": "Logo grande",
+    "product_inventory": "Scorte prodotti",
+    "description": "Descrizione",
+    "featured_image": "Immagine in evidenza"
   },
   "settings": {
     "alignment": "Allineamento",
@@ -484,7 +487,22 @@
     "text_label_case": "Maiuscole/minuscole dell'etichetta di testo",
     "use_inverse_logo": "Usa logo inverso",
     "product_corner_radius": "Raggio angolo prodotto",
-    "card_corner_radius": "Raggio angolo scheda"
+    "card_corner_radius": "Raggio angolo scheda",
+    "alignment_mobile": "Allineamento su dispositivi mobili",
+    "animation_repeat": "Ripeti animazione",
+    "blurred_reflection": "Riflesso sfocato",
+    "card_hover_effect": "Effetto al passaggio del mouse sulla scheda",
+    "effects": "Effetti",
+    "inventory_threshold": "Soglia per scorte in esaurimento",
+    "reflection_opacity": "Opacità del riflesso",
+    "show_inventory_quantity": "Mostra quantità scorte in esaurimento",
+    "transition_to_main_product": "Transizione dalla scheda prodotto alla pagina del prodotto",
+    "show_second_image_on_hover": "Mostra seconda immagine al passaggio del mouse",
+    "media": "Contenuti multimediali",
+    "product_card_carousel": "Mostra carosello",
+    "media_fit": "Adattamento dei contenuti multimediali",
+    "scroll_speed": "Scorri al prossimo annuncio",
+    "show_powered_by_shopify": "Mostrare la frase \"Powered by Shopify\"."
   },
   "options": {
     "adapt_to_image": "Adatta a immagine",
@@ -751,7 +769,12 @@
     "social_whatsapp": "Social: WhatsApp",
     "social_vimeo": "Social: Vimeo",
     "social_youtube": "Social: YouTube",
-    "subheading": "Sottotitolo"
+    "subheading": "Sottotitolo",
+    "blur": "Sfocato",
+    "lift": "Solleva",
+    "reveal": "Rivela",
+    "scale": "Ridimensiona",
+    "subtle_zoom": "Zoom"
   },
   "content": {
     "advanced": "Avanzato",
@@ -825,7 +848,6 @@
     "carousel": "Carosello",
     "colors": "Colori",
     "collection_page": "Pagina di collezione",
-    "copyright_info": "Scopri come [modificare l'informativa sul copyright](https://help.shopify.com/manual/online-store/themes/customizing-themes/remove-powered-by-shopify-message)",
     "customer_account": "Account cliente",
     "edit_empty_state_collection_in_theme_settings": "Modifica collezione con stato vuoto in [impostazioni del tema](/editor?context=theme&category=search)",
     "grid_layout": "Layout a griglia",
@@ -836,7 +858,25 @@
     "product_page": "Pagina del prodotto",
     "text": "Testo",
     "thumbnails": "Miniature",
-    "visibility": "Visibilità"
+    "visibility": "Visibilità",
+    "app_required_for_ratings": "Per le valutazioni dei prodotti è necessaria un'app. [Maggiori informazioni](https://help.shopify.com/manual/apps)",
+    "icon": "Icona",
+    "manage_store_name": "[Gestisci il nome del negozio](/admin/settings/general?edit=storeName)",
+    "resource_reference_collection_card": "Visualizza la collezione dalla sezione padre",
+    "resource_reference_collection_card_image": "Visualizza l'immagine dalla collezione padre",
+    "resource_reference_collection_title": "Visualizza il titolo dalla collezione padre",
+    "resource_reference_product": "Si collega automaticamente al prodotto padre",
+    "resource_reference_product_card": "Visualizza il prodotto dalla sezione padre",
+    "resource_reference_product_inventory": "Visualizza le scorte dal prodotto padre",
+    "resource_reference_product_price": "Visualizza il prezzo dal prodotto padre",
+    "resource_reference_product_recommendations": "Visualizza le raccomandazioni basate sul prodotto padre",
+    "resource_reference_product_review": "Visualizza le recensioni dal prodotto padre",
+    "resource_reference_product_swatches": "Visualizza i campioni di colore dal prodotto padre",
+    "resource_reference_product_title": "Visualizza il titolo dal prodotto padre",
+    "resource_reference_product_variant_picker": "Visualizza le varianti dal prodotto padre",
+    "resource_reference_product_media": "Visualizza i contenuti multimediali dal prodotto padre",
+    "product_media": "Contenuti multimediali prodotto",
+    "section_link": "Link alla sezione"
   },
   "html_defaults": {
     "share_information_about_your": "<p>Condividi informazioni sul tuo brand con i clienti. Descrivi un prodotto, condividi gli annunci o dai il benvenuto ai clienti nel tuo negozio.</p>"
@@ -873,22 +913,12 @@
     "aspect_ratio_adjusted": "Adattate in alcuni layout",
     "auto_open_cart_drawer": "Se abilitata, quando un prodotto viene aggiunto al carrello la finestra del carrello si apre automaticamente.",
     "custom_liquid": "Aggiungi snippet di app o altro codice per creare personalizzazioni avanzate. [Maggiori informazioni](https://shopify.dev/docs/api/liquid)",
-    "pills_usage": "Utilizzato per filtri applicati, codici sconto e suggerimenti di ricerca"
-  },
-  "github": {
-    "announcement_bar": "[Problema Github](https://github.com/Shopify/horizon/issues/2987)",
-    "hero": "[Problema Github](https://github.com/Shopify/horizon/issues/2978)",
-    "marquee": "[Problema Github](https://github.com/Shopify/horizon/issues/2979)",
-    "pull_quote": "[Problema Github](https://github.com/Shopify/horizon/issues/2980)",
-    "media_with_content": "[Problema Github](https://github.com/Shopify/horizon/issues/2981)",
-    "alternating_content_rows": "[Problema Github](https://github.com/Shopify/horizon/issues/2982)",
-    "collection_list": "[Problema Github](https://github.com/Shopify/horizon/issues/2983)",
-    "product_list": "[Problema Github](https://github.com/Shopify/horizon/issues/2984)",
-    "featured_product": "[Problema Github](https://github.com/Shopify/horizon/issues/2985)",
-    "content_swimlane": "[Problema Github](https://github.com/Shopify/horizon/issues/2986)"
+    "pills_usage": "Utilizzato per filtri applicati, codici sconto e suggerimenti di ricerca",
+    "applies_on_image_only": "Si applica solo alle immagini",
+    "hover_effects": "Si applica alle schede di prodotti e collezioni"
   },
   "categories": {
-    "product_list": "Elenco dei prodotti",
+    "product_list": "Collezione in evidenza",
     "basic": "Base",
     "collection": "Collezione",
     "collection_list": "Elenco delle collezioni",

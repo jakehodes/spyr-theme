@@ -104,7 +104,6 @@
               "type": "review",
               "name": "t:names.product_review_stars",
               "settings": {
-                "product": "rise",
                 "stars_style": "outline",
                 "show_number": true,
                 "rating_color": "foreground",
@@ -770,11 +769,10 @@
           ]
         },
         "static-product-card": {
-          "type": "product-card",
+          "type": "_product-card",
           "name": "t:names.product_card",
           "static": true,
           "settings": {
-            "product": "{{ closest.product }}",
             "product_card_gap": 8,
             "inherit_color_scheme": true,
             "color_scheme": "",
@@ -792,7 +790,6 @@
               "type": "_product-card-gallery",
               "name": "t:names.product_image",
               "settings": {
-                "product": "{{ closest.product }}",
                 "image_ratio": "portrait",
                 "border": "none",
                 "border_width": 1,
@@ -806,7 +803,7 @@
               "blocks": {}
             },
             "group_8WjYm3": {
-              "type": "group",
+              "type": "_product-card-group",
               "name": "t:names.group",
               "settings": {
                 "link": "",
@@ -848,7 +845,6 @@
                   "type": "product-title",
                   "name": "t:names.product_title",
                   "settings": {
-                    "product": "{{ closest.product }}",
                     "width": "100%",
                     "max_width": "normal",
                     "alignment": "left",
@@ -869,37 +865,10 @@
                     "padding-inline-end": 0
                   },
                   "blocks": {}
-                },
-                "product_description_9n4mWK": {
-                  "type": "product-description",
-                  "name": "t:names.product_description",
-                  "settings": {
-                    "text": "<p>{{ closest.product.description }}</p>",
-                    "width": "fit-content",
-                    "max_width": "normal",
-                    "alignment": "left",
-                    "type_preset": "rte",
-                    "font": "var(--font-body--family)",
-                    "font_size": "1rem",
-                    "line_height": "normal",
-                    "letter_spacing": "normal",
-                    "case": "none",
-                    "wrap": "pretty",
-                    "color": "var(--color-foreground)",
-                    "background": false,
-                    "background_color": "#00000026",
-                    "corner_radius": 0,
-                    "padding-block-start": 0,
-                    "padding-block-end": 0,
-                    "padding-inline-start": 0,
-                    "padding-inline-end": 0
-                  },
-                  "blocks": {}
                 }
               },
               "block_order": [
-                "product_title_4yctkE",
-                "product_description_9n4mWK"
+                "product_title_4yctkE"
               ]
             }
           },
@@ -2474,7 +2443,6 @@
             },
             "accordion_row_DMQAGD": {
               "type": "_accordion-row",
-              "name": "t:names.accordion_dash_row",
               "settings": {
                 "heading": "What kind of benefits can I expect from taking Spyr?",
                 "open_by_default": false
@@ -2513,7 +2481,6 @@
             },
             "accordion_row_Ja6GyB": {
               "type": "_accordion-row",
-              "name": "t:names.accordion_dash_row",
               "settings": {
                 "heading": "What makes Spyr Rise different from other nutritional products?",
                 "open_by_default": false

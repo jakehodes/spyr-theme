@@ -27,48 +27,10 @@
       "error_heading": "Veuillez ajuster les éléments suivants :"
     },
     "unit_price": {
-      "per_item": {
-        "single": "{{price}} pièce",
-        "one": "{{price}} pour {{count}} article",
-        "other": "{{price}} pour {{count}} articles",
-        "many": "{{price}} pour {{count}} articles"
-      },
-      "per_unit": {
-        "single": "{{price}}/{{unit}}",
-        "one": "{{price}}/{{count}}{{unit}}",
-        "other": "{{price}}/{{count}}{{unit}}",
-        "many": "{{price}}/{{count}}{{unit}}"
-      },
-      "per_unit_accessibility": {
-        "single": "{{price}} pour {{unit}}",
-        "one": "{{price}} pour {{count}}{{unit}}",
-        "other": "{{price}} pour {{count}}{{unit}}",
-        "many": "{{price}} pour {{count}}{{unit}}"
-      },
-      "unit": {
-        "mg": "mg",
-        "g": "g",
-        "kg": "kg",
-        "ml": "ml",
-        "cl": "cl",
-        "l": "l",
-        "m3": "m³",
-        "mm": "mm",
-        "cm": "cm",
-        "m": "m",
-        "m2": "m²",
-        "oz": "oz",
-        "lb": "lb",
-        "floz": "oz liq.",
-        "pt": "pt",
-        "qt": "qt",
-        "gal": "gal",
-        "in": "po",
-        "ft": "pi",
-        "yd": "yd",
-        "ft2": "pi²",
-        "item": "article"
-      }
+      "per_item": {},
+      "per_unit": {},
+      "per_unit_accessibility": {},
+      "unit": {}
     }
   },
   "accessibility": {
@@ -95,7 +57,7 @@
       "other": "{{ count }} filtres appliqués",
       "many": "{{ count }} filtres appliqués"
     },
-    "account": "Compte",
+    "account": "Ouvrir le menu du compte",
     "cart": "Panier",
     "cart_count": "Nombre total d’articles dans le panier",
     "menu": "Menu",
@@ -105,9 +67,17 @@
     "loading_product_recommendations": "Chargement des recommandations de produits",
     "discount": "Appliquer un code de réduction",
     "discount_applied": "Code de réduction appliqué : {{ code }}",
-    "open_cart_drawer": "Ouvrir le panier coulissant",
+    "open_cart_drawer": "Ouvrir le panier",
     "inventory_status": "Statut du stock",
-    "pause_video": "Mettre la vidéo en pause"
+    "pause_video": "Mettre la vidéo en pause",
+    "find_country": "Trouver un pays",
+    "localization_region_and_language": "Ouvrir le sélecteur de région et de langue",
+    "open_search_modal": "Ouvrir la recherche",
+    "decrease_quantity": "Diminuer la quantité",
+    "increase_quantity": "Augmenter la quantité",
+    "quantity": "Quantité",
+    "rating": "La note de ce produit est {{ rating }} sur 5",
+    "nested_product": "{{ product_title }} pour {{ parent_title }}"
   },
   "actions": {
     "add_to_cart": "Ajouter au panier",
@@ -145,7 +115,9 @@
     "apply": "Appliquer",
     "sign_up": "S’inscrire",
     "sign_in_options": "Autres options de connexion",
-    "open_image_in_full_screen": "Ouvrir l’image en plein écran"
+    "open_image_in_full_screen": "Ouvrir l’image en plein écran",
+    "sort": "Trier",
+    "show_all_options": "Afficher toutes les options"
   },
   "content": {
     "reviews": "avis",
@@ -223,7 +195,7 @@
     "use_fewer_filters_html": "Essayez d’utiliser moins de filtres, ou <a class=\"{{ class }}\" href=\"{{ link }}\">effacez tous les filtres</a>.",
     "featured_products": "Produits en vedette",
     "filters": "Filtres",
-    "price_filter": "Le prix le plus élevé est de {{ price }}",
+    "price_filter_html": "Le prix le plus élevé est de {{ price }}",
     "blog_details_separator": "|",
     "read_more": "Lire plus...",
     "wrong_password": "Mot de passe incorrect",
@@ -256,7 +228,12 @@
       "other": "{{ count }} restant(s)",
       "many": "{{ count }} restant(s)"
     },
-    "shipping_policy": "Expédition calculée lors du paiement."
+    "shipping_policy": "Expédition calculée lors du paiement.",
+    "powered_by": "Cette boutique sera exploitée par",
+    "store_owner_link_html": "Êtes-vous le propriétaire de la boutique ? <a href=\"{{ link }}\">Connectez-vous ici</a>",
+    "shipping_discount_error": "Les réductions sur l’expédition sont affichées lors du paiement après avoir ajouté une adresse",
+    "discount_code_error": "Le code de réduction ne peut pas être appliqué à votre panier",
+    "discount": "Réduction"
   },
   "gift_cards": {
     "issued": {

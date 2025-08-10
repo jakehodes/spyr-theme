@@ -27,45 +27,10 @@
       "error_heading": "Mohon sesuaikan:"
     },
     "unit_price": {
-      "per_item": {
-        "single": "{{price}} setiap item",
-        "one": "{{price}} per {{count}} item",
-        "other": "{{price}} per {{count}} item"
-      },
-      "per_unit": {
-        "single": "{{price}}/{{unit}}",
-        "one": "{{price}}/{{count}}{{unit}}",
-        "other": "{{price}}/{{count}}{{unit}}"
-      },
-      "per_unit_accessibility": {
-        "single": "{{price}} per {{unit}}",
-        "one": "{{price}} per {{count}}{{unit}}",
-        "other": "{{price}} per {{count}}{{unit}}"
-      },
-      "unit": {
-        "mg": "mg",
-        "g": "g",
-        "kg": "kg",
-        "ml": "ml",
-        "cl": "cl",
-        "l": "L",
-        "m3": "m³",
-        "mm": "mm",
-        "cm": "cm",
-        "m": "m",
-        "m2": "m²",
-        "oz": "oz",
-        "lb": "lb",
-        "floz": "fl oz",
-        "pt": "pt",
-        "qt": "kuart",
-        "gal": "gal",
-        "in": "in",
-        "ft": "kaki",
-        "yd": "yd",
-        "ft2": "kaki²",
-        "item": "item"
-      }
+      "per_item": {},
+      "per_unit": {},
+      "per_unit_accessibility": {},
+      "unit": {}
     }
   },
   "accessibility": {
@@ -87,7 +52,7 @@
     "slideshow_next": "Slide berikutnya",
     "slideshow_previous": "Slide sebelumnya",
     "filters": "Filter",
-    "account": "Akun",
+    "account": "Buka menu akun",
     "cart": "Keranjang",
     "cart_count": "Total item di keranjang",
     "filter_count": {
@@ -101,9 +66,17 @@
     "loading_product_recommendations": "Memuat rekomendasi produk",
     "discount": "Pakai kode diskon",
     "discount_applied": "Kode diskon yang dipakai: {{ code }}",
-    "open_cart_drawer": "Buka isi keranjang",
+    "open_cart_drawer": "Buka troli",
     "inventory_status": "Status Inventaris",
-    "pause_video": "Jeda video"
+    "pause_video": "Jeda video",
+    "find_country": "Temukan negara",
+    "localization_region_and_language": "Buka selektor wilayah dan bahasa",
+    "open_search_modal": "Buka pencarian",
+    "decrease_quantity": "Kurangi jumlah",
+    "increase_quantity": "Tambah jumlah",
+    "quantity": "Jumlah",
+    "rating": "Peringkat produk ini adalah {{ rating }} dari 5",
+    "nested_product": "{{ product_title }} untuk {{ parent_title }}"
   },
   "actions": {
     "add_to_cart": "Tambahkan ke keranjang",
@@ -140,7 +113,9 @@
     "apply": "Pakai",
     "sign_in_options": "Opsi masuk lainnya",
     "open_image_in_full_screen": "Buka gambar dalam layar penuh",
-    "sign_up": "Daftar"
+    "sign_up": "Daftar",
+    "sort": "Urutkan",
+    "show_all_options": "Tampilkan semua opsi"
   },
   "content": {
     "reviews": "ulasan",
@@ -157,6 +132,7 @@
     "seller_note": "Instruksi khusus",
     "cart_subtotal": "Subtotal",
     "discounts": "Diskon",
+    "discount": "Diskon",
     "duties_and_taxes_included_shipping_at_checkout_with_policy_html": "Termasuk bea cukai dan pajak. Diskon dan <a href=\"{{ link }}\">biaya pengiriman</a> dihitung saat checkout.",
     "duties_and_taxes_included_shipping_at_checkout_without_policy": "Termasuk bea cukai dan pajak. Diskon dan biaya pengiriman dihitung saat checkout.",
     "taxes_included_shipping_at_checkout_with_policy_html": "Termasuk pajak. Diskon dan <a href=\"{{ link }}\">biaya pengiriman</a> dihitung saat checkout.",
@@ -216,7 +192,7 @@
     "no_products_found": "Tidak ada produk yang ditemukan.",
     "use_fewer_filters_html": "Coba kurangi filter, atau <a class=\"{{ class }}\" href=\"{{ link }}\">hapus semua filter</a>.",
     "filters": "Filter",
-    "price_filter": "Harga tertinggi adalah {{ price }}",
+    "price_filter_html": "Harga tertingginya adalah {{ price }}",
     "blog_details_separator": "|",
     "read_more": "Baca selengkapnya...",
     "discount_code": "Kode diskon",
@@ -250,7 +226,9 @@
     },
     "discount_code_error": "Kode diskon tidak dapat diterapkan ke keranjang Anda",
     "shipping_policy": "Biaya pengiriman dihitung saat checkout.",
-    "shipping_discount_error": "Diskon biaya pengiriman akan ditampilkan saat checkout setelah menambahkan alamat"
+    "shipping_discount_error": "Diskon biaya pengiriman akan ditampilkan saat checkout setelah menambahkan alamat",
+    "powered_by": "Toko ini didukung oleh",
+    "store_owner_link_html": "Anda pemilik toko? <a href=\"{{ link }}\">Login di sini</a>"
   },
   "gift_cards": {
     "issued": {

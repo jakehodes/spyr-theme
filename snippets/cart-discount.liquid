@@ -1,121 +1,8 @@
-{% stylesheet %}
-  .cart-discount__input {
-    background-color: var(--color-input-background);
-    color: var(--color-input-text);
-    border-width: var(--style-border-width-inputs);
-    border-color: var(--color-input-border);
-    border-style: solid;
-    border-radius: var(--style-border-radius-inputs);
-    padding: var(--padding-sm) var(--padding-md);
-    height: 100%;
-    flex-grow: 1;
-  }
+{%- doc -%}
+  Renders a cart discount form.
 
-  .cart-discount__input::placeholder {
-    color: rgba(from var(--color-input-text) r g b / var(--opacity-subdued-text));
-  }
-
-  .cart-discount__label {
-    display: flex;
-    align-items: flex-start;
-    gap: var(--gap-2xs);
-    font-size: var(--cart-font-size--sm);
-  }
-
-  .cart-discount__pill-code {
-    overflow: hidden;
-    max-width: 100px;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-    margin: 0;
-  }
-
-  .cart-discount {
-    width: 100%;
-  }
-
-  .cart-discount__summary {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-  }
-
-  .cart-discount__summary:hover {
-    color: rgb(from var(--color-foreground) r g b / var(--opacity-subdued-text));
-  }
-
-  .cart-discount__codes {
-    display: none;
-    gap: var(--padding-xs);
-    flex-wrap: wrap;
-    list-style: none;
-    padding-inline: 0;
-    margin: 0;
-  }
-
-  .cart-discount__codes:has(.cart-discount__pill) {
-    display: flex;
-  }
-
-  .cart-discount__button {
-    height: 100%;
-  }
-
-  .cart-discount__content {
-    height: calc(var(--button-size) + var(--padding-2xs) + var(--padding-sm));
-  }
-
-  .cart-discount__pill {
-    display: flex;
-    color: var(--color-foreground);
-    gap: var(--padding-xs);
-    align-items: center;
-    padding: var(--padding-xs) var(--padding-sm);
-    border-radius: var(--style-border-radius-pills);
-    background-color: var(--color-input-background);
-    text-transform: uppercase;
-  }
-
-  .cart-discount__form {
-    display: flex;
-    gap: var(--padding-md);
-    align-items: center;
-    height: 100%;
-    padding-block: var(--padding-2xs) var(--padding-sm);
-  }
-
-  :is(.cart-discount__pill-remove, .cart-discount__pill-remove:hover) {
-    color: var(--color-foreground);
-    background-color: transparent;
-    pointer-events: all;
-    cursor: pointer;
-    height: 100%;
-
-    --close-icon-opacity: 0.4;
-  }
-
-  .cart-discount__error {
-    display: flex;
-    align-items: center;
-    width: 100%;
-    padding-block: var(--padding-2xs) var(--padding-sm);
-  }
-
-  .cart-discount__error .svg-wrapper {
-    flex-shrink: 0;
-    width: var(--icon-size-xs);
-    height: var(--icon-size-xs);
-    margin-inline: var(--margin-3xs) var(--margin-xs);
-  }
-
-  .cart-discount__error-text {
-    margin-block-start: var(--margin-3xs);
-  }
-
-  cart-discount-component {
-    display: flex;
-  }
-{% endstylesheet %}
+  @param {string} section_id - The section ID
+{%- enddoc -%}
 
 {% liquid
   assign discount_codes = cart.cart_level_discount_applications | where: 'type', 'discount_code' | map: 'title'
@@ -131,7 +18,7 @@
 %}
 
 <cart-discount-component
-  data-section-id="{{ section.id }}"
+  data-section-id="{{ section_id }}"
 >
   <accordion-custom class="cart-discount">
     <details
@@ -142,7 +29,7 @@
       declarative-open
     >
       <summary class="cart-discount__summary">
-        <span class="cart-discount__label h6">Discount</span>
+        <span class="cart-discount__label h6">{{ 'content.discount' | t }}</span>
 
         <span class="svg-wrapper icon-plus">
           {{- 'icon-plus.svg' | inline_asset_content -}}
@@ -165,6 +52,7 @@
             <input
               id="cart-discount"
               class="cart-discount__input"
+              type="text"
               name="discount"
               placeholder="{{ 'content.discount_code' | t }}"
             >
@@ -222,3 +110,123 @@
     </details>
   </accordion-custom>
 </cart-discount-component>
+
+{% stylesheet %}
+  .cart-discount__input {
+    background-color: var(--color-input-background);
+    color: var(--color-input-text);
+    border-width: var(--style-border-width-inputs);
+    border-color: var(--color-input-border);
+    border-style: solid;
+    border-radius: var(--style-border-radius-inputs);
+    padding: var(--padding-sm) var(--padding-md);
+    height: 100%;
+    flex-grow: 1;
+    min-width: 0;
+  }
+
+  .cart-discount__input::placeholder {
+    color: rgb(var(--color-input-text-rgb) / var(--opacity-subdued-text));
+  }
+
+  .cart-discount__label {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--gap-2xs);
+    font-size: var(--cart-font-size--sm);
+  }
+
+  .cart-discount__pill-code {
+    overflow: hidden;
+    max-width: 100px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    margin: 0;
+  }
+
+  .cart-discount {
+    width: 100%;
+  }
+
+  .cart-discount__summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .cart-discount__summary:hover {
+    color: rgb(var(--color-foreground-rgb) / var(--opacity-subdued-text));
+  }
+
+  .cart-discount__codes {
+    display: none;
+    gap: var(--padding-xs);
+    flex-wrap: wrap;
+    list-style: none;
+    padding-inline: 0;
+    margin: 0;
+  }
+
+  .cart-discount__codes:has(.cart-discount__pill) {
+    display: flex;
+  }
+
+  .cart-discount__button {
+    height: 100%;
+  }
+
+  .cart-discount__content {
+    height: calc(var(--button-size) + var(--padding-2xs) + var(--padding-sm));
+  }
+
+  .cart-discount__pill {
+    display: flex;
+    color: var(--color-foreground);
+    gap: var(--padding-xs);
+    align-items: center;
+    padding: var(--padding-xs) var(--padding-sm);
+    border-radius: var(--style-border-radius-pills);
+    background-color: var(--color-input-background);
+    text-transform: uppercase;
+  }
+
+  .cart-discount__form {
+    display: flex;
+    gap: var(--padding-md);
+    align-items: center;
+    height: 100%;
+    padding-block: var(--padding-2xs) var(--padding-sm);
+  }
+
+  :is(.cart-discount__pill-remove, .cart-discount__pill-remove:hover) {
+    --close-icon-opacity: 0.4;
+
+    color: var(--color-foreground);
+    background-color: transparent;
+    pointer-events: all;
+    cursor: pointer;
+    height: 100%;
+  }
+
+  .cart-discount__error {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    padding-block: var(--padding-2xs) var(--padding-sm);
+  }
+
+  .cart-discount__error .svg-wrapper {
+    flex-shrink: 0;
+    width: var(--icon-size-xs);
+    height: var(--icon-size-xs);
+    margin-inline: var(--margin-3xs) var(--margin-xs);
+  }
+
+  .cart-discount__error-text {
+    margin-block-start: var(--margin-3xs);
+  }
+
+  cart-discount-component {
+    display: flex;
+  }
+{% endstylesheet %}

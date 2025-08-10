@@ -27,45 +27,10 @@
       "error_heading": "Kérjük, helyesbítsd a következőket:"
     },
     "unit_price": {
-      "per_item": {
-        "single": "{{price}} termékenként",
-        "one": "{{price}}/{{count}} termék",
-        "other": "{{price}}/{{count}} termék"
-      },
-      "per_unit": {
-        "single": "{{price}}/{{unit}}",
-        "one": "{{price}}/{{count}} {{unit}}",
-        "other": "{{price}}/{{count}} {{unit}}"
-      },
-      "per_unit_accessibility": {
-        "single": "{{price}}/{{unit}}",
-        "one": "{{price}}/{{count}} {{unit}}",
-        "other": "{{price}}/{{count}} {{unit}}"
-      },
-      "unit": {
-        "mg": "mg",
-        "g": "g",
-        "kg": "kg",
-        "ml": "ml",
-        "cl": "cl",
-        "l": "l",
-        "m3": "m³",
-        "mm": "mm",
-        "cm": "cm",
-        "m": "m",
-        "m2": "m²",
-        "oz": "oz",
-        "lb": "lb",
-        "floz": "fl oz",
-        "pt": "pt",
-        "qt": "qt",
-        "gal": "gal",
-        "in": "in",
-        "ft": "ft",
-        "yd": "yd",
-        "ft2": "ft²",
-        "item": "termék"
-      }
+      "per_item": {},
+      "per_unit": {},
+      "per_unit_accessibility": {},
+      "unit": {}
     }
   },
   "accessibility": {
@@ -91,7 +56,7 @@
       "one": "{{ count }} szűrő alkalmazva",
       "other": "{{ count }} szűrő alkalmazva"
     },
-    "account": "Fiók",
+    "account": "Fiókmenü megnyitása",
     "cart": "Kosár",
     "cart_count": "Összes termék a kosárban",
     "menu": "Menü",
@@ -101,9 +66,17 @@
     "loading_product_recommendations": "Termékajánlások betöltése",
     "discount": "Kedvezménykód beváltása",
     "discount_applied": "Beváltott kedvezménykód: {{ code }}",
-    "open_cart_drawer": "Kosárpanel megnyitása",
+    "open_cart_drawer": "Kosár megnyitása",
     "inventory_status": "Készlet állapota",
-    "pause_video": "Videó szüneteltetése"
+    "pause_video": "Videó szüneteltetése",
+    "find_country": "Ország keresése",
+    "localization_region_and_language": "Régió- és nyelvválasztó megnyitása",
+    "open_search_modal": "Keresés megnyitása",
+    "decrease_quantity": "Mennyiség csökkentése",
+    "increase_quantity": "Mennyiség növelése",
+    "quantity": "Mennyiség",
+    "rating": "A termék értékelése: {{ rating }} / 5",
+    "nested_product": "{{ product_title }} – {{ parent_title }}"
   },
   "actions": {
     "add_to_cart": "Hozzáadás a kosárhoz",
@@ -140,7 +113,9 @@
     "apply": "Beváltás",
     "sign_in_options": "További bejelentkezési lehetőségek",
     "sign_up": "Regisztráció",
-    "open_image_in_full_screen": "Kép megnyitása teljes képernyőn"
+    "open_image_in_full_screen": "Kép megnyitása teljes képernyőn",
+    "sort": "Rendezés",
+    "show_all_options": "Összes lehetőség megjelenítése"
   },
   "content": {
     "reviews": "összegzés",
@@ -157,6 +132,7 @@
     "seller_note": "Különleges utasítások",
     "cart_subtotal": "Részösszeg",
     "discounts": "Kedvezmények",
+    "discount": "Kedvezmény",
     "duties_and_taxes_included_shipping_at_checkout_with_policy_html": "Tartalmazza a vámokat és az adókat. A kedvezmények és a <a href=\"{{ link }}\">szállítási költség</a> kiszámítása a pénztárban történik.",
     "duties_and_taxes_included_shipping_at_checkout_without_policy": "Tartalmazza a vámokat és az adókat. A kedvezmények és a szállítási költség kiszámítása a pénztárban történik.",
     "taxes_included_shipping_at_checkout_with_policy_html": "Tartalmazza az adókat. A kedvezmények és a <a href=\"{{ link }}\">szállítási költség</a> kiszámítása a pénztárban történik.",
@@ -216,7 +192,7 @@
     "search": "Keresés",
     "search_results_no_results_check_spelling": "Nincs találat erre: „{{ terms }}”. Ellenőrizd a helyesírást, vagy írj be egy másik szót vagy kifejezést.",
     "filters": "Szűrők",
-    "price_filter": "A legmagasabb ár {{ price }}",
+    "price_filter_html": "A legmagasabb ár {{ price }}",
     "blog_details_separator": "|",
     "read_more": "Bővebben…",
     "wrong_password": "Hibás jelszó",
@@ -250,7 +226,9 @@
     },
     "shipping_policy": "A fizetéskor kiszámított szállítási költség.",
     "discount_code_error": "A kedvezménykód nem érvényesíthető a kosaradon",
-    "shipping_discount_error": "A szállítási kedvezmények a fizetéskor jelennek meg a cím megadását követően"
+    "shipping_discount_error": "A szállítási kedvezmények a fizetéskor jelennek meg a cím megadását követően",
+    "powered_by": "A bolt szolgáltatója:",
+    "store_owner_link_html": "Te vagy az áruház tulajdonosa? <a href=\"{{ link }}\">Jelentkezz be itt</a>"
   },
   "gift_cards": {
     "issued": {

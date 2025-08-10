@@ -27,45 +27,10 @@
       "error_heading": "Muokkaa seuraavia:"
     },
     "unit_price": {
-      "per_item": {
-        "single": "{{price}} per tuote",
-        "one": "{{price}} per {{count}} tuote",
-        "other": "{{price}} per {{count}} tuotetta"
-      },
-      "per_unit": {
-        "single": "{{price}}/{{unit}}",
-        "one": "{{price}}/{{count}} {{unit}}",
-        "other": "{{price}}/{{count}} {{unit}}"
-      },
-      "per_unit_accessibility": {
-        "single": "{{price}} per {{unit}}",
-        "one": "{{price}} per {{count}} {{unit}}",
-        "other": "{{price}} per {{count}} {{unit}}"
-      },
-      "unit": {
-        "mg": "mg",
-        "g": "g",
-        "kg": "kg",
-        "ml": "ml",
-        "cl": "cl",
-        "l": "l",
-        "m3": "m³",
-        "mm": "mm",
-        "cm": "cm",
-        "m": "m",
-        "m2": "m²",
-        "oz": "oz",
-        "lb": "lb",
-        "floz": "fl oz",
-        "pt": "pt",
-        "qt": "qt",
-        "gal": "gal",
-        "in": "in",
-        "ft": "ft",
-        "yd": "yd",
-        "ft2": "ft²",
-        "item": "tuote"
-      }
+      "per_item": {},
+      "per_unit": {},
+      "per_unit_accessibility": {},
+      "unit": {}
     }
   },
   "accessibility": {
@@ -91,7 +56,7 @@
       "one": "{{ count }} suodatin käytössä",
       "other": "{{ count }} suodatinta käytössä"
     },
-    "account": "Tili",
+    "account": "Avaa tilivalikko",
     "cart": "Ostoskori",
     "cart_count": "Tuotteita ostoskorissa yhteensä",
     "menu": "Valikko",
@@ -101,9 +66,17 @@
     "loading_product_recommendations": "Tuotesuositusten lataaminen",
     "discount": "Käytä alennuskoodia",
     "discount_applied": "Käytetty alennuskoodi: {{ code }}",
-    "open_cart_drawer": "Avaa veto-ostoskori",
+    "open_cart_drawer": "Avaa ostoskori",
     "inventory_status": "Varaston tila",
-    "pause_video": "Keskeytä video"
+    "pause_video": "Keskeytä video",
+    "find_country": "Etsi maa",
+    "localization_region_and_language": "Avaa alueen ja kielen valitsin",
+    "open_search_modal": "Avaa haku",
+    "decrease_quantity": "Pienennä määrää",
+    "increase_quantity": "Suurenna määrää",
+    "quantity": "Määrä",
+    "rating": "Tämän tuoteen tuotearvio on {{ rating }}/5",
+    "nested_product": "{{ product_title }} – {{ parent_title }}"
   },
   "actions": {
     "add_to_cart": "Lisää ostoskoriin",
@@ -140,7 +113,9 @@
     "apply": "Käytä",
     "sign_in_options": "Muut kirjautumisvaihtoehdot",
     "sign_up": "Rekisteröidy",
-    "open_image_in_full_screen": "Avaa kuva koko näytön tilassa"
+    "open_image_in_full_screen": "Avaa kuva koko näytön tilassa",
+    "sort": "Lajittele",
+    "show_all_options": "Näytä kaikki vaihtoehdot"
   },
   "content": {
     "reviews": "arvostelua",
@@ -157,6 +132,7 @@
     "seller_note": "Erityisohjeet",
     "cart_subtotal": "Välisumma",
     "discounts": "Alennukset",
+    "discount": "Alennus",
     "duties_and_taxes_included_shipping_at_checkout_with_policy_html": "Sisältää tullit ja verot. Alennukset ja <a href=\"{{ link }}\">toimituskulut</a> lasketaan kassalla.",
     "duties_and_taxes_included_shipping_at_checkout_without_policy": "Sisältää tullit ja verot. Alennukset ja toimituskulut lasketaan kassalla.",
     "taxes_included_shipping_at_checkout_with_policy_html": "Sisältää verot. Alennukset ja <a href=\"{{ link }}\">toimituskulut</a> lasketaan kassalla.",
@@ -215,7 +191,7 @@
     "price_from": "Alkaen {{ price }}",
     "filters": "Suodattimet",
     "no_products_found": "Tuotteita ei löytynyt.",
-    "price_filter": "Korkein hinta on {{ price }}",
+    "price_filter_html": "Korkein hinta on {{ price }}",
     "use_fewer_filters_html": "Käytä vähemmän suodattimia tai <a class=\"{{ class }}\" href=\"{{ link }}\">tyhjennä kaikki suodattimet</a>.",
     "read_more": "Lue lisää...",
     "blog_details_separator": "|",
@@ -247,7 +223,12 @@
     "inventory_low_stock_show_count": {
       "one": "{{ count }} jäljellä",
       "other": "{{ count }} jäljellä"
-    }
+    },
+    "powered_by": "Tämän kaupan alustana on",
+    "store_owner_link_html": "Oletko kaupan omistaja? <a href=\"{{ link }}\">Kirjaudu sisään tästä</a>",
+    "shipping_discount_error": "Toimitusalennukset näytetään kassalla osoitteen lisäämisen jälkeen",
+    "discount_code_error": "Alennuskoodin lisääminen ostoskoriisi ei onnistu",
+    "shipping_policy": "Toimituskulut lasketaan kassalla."
   },
   "gift_cards": {
     "issued": {
@@ -265,14 +246,18 @@
   },
   "placeholders": {
     "password": "Salasana",
-    "search": "Hae"
+    "search": "Hae",
+    "product_title": "Tuotteen nimi",
+    "collection_title": "Kokoelman nimi"
   },
   "products": {
     "product": {
       "add_to_cart": "Lisää ostoskoriin",
       "added_to_cart": "Lisätty ostoskoriin",
       "adding_to_cart": "Lisätään...",
-      "add_to_cart_error": "Ostoskoriin lisättäessä tapahtui virhe"
+      "add_to_cart_error": "Ostoskoriin lisättäessä tapahtui virhe",
+      "sold_out": "Loppuunmyyty",
+      "unavailable": "Ei käytettävissä"
     }
   },
   "fields": {

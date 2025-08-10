@@ -1,8 +1,8 @@
 import { Component } from '@theme/component';
-import { debounce, onDocumentReady } from '@theme/utilities';
+import { debounce, onDocumentLoaded } from '@theme/utilities';
 import { MegaMenuHoverEvent } from '@theme/events';
 
-const ACTIVATE_DELAY = 250;
+const ACTIVATE_DELAY = 0;
 const DEACTIVATE_DELAY = 350;
 
 /**
@@ -12,15 +12,35 @@ const DEACTIVATE_DELAY = 350;
  * @property {HTMLElement | null} activeItem - The currently active menu item.
  *
  * @typedef {object} Refs
+ * @property {HTMLElement} overflowMenu - The overflow menu.
  * @property {HTMLElement[]} [submenu] - The submenu in each respective menu item.
  *
  * @extends {Component<Refs>}
  */
 class HeaderMenu extends Component {
+  requiredRefs = ['overflowMenu'];
+
+  #abortController = new AbortController();
+
   connectedCallback() {
     super.connectedCallback();
 
-    onDocumentReady(this.#preloadImages);
+    this.overflowMenu?.addEventListener('pointerleave', () => this.#debouncedDeactivate(), {
+      signal: this.#abortController.signal,
+    });
+
+    onDocumentLoaded(this.#preloadImages);
+  }
+
+  disconnectedCallback() {
+    super.disconnectedCallback();
+    this.#abortController.abort();
+
+    // Clean up outside click listener
+    if (this.#outsideClickController) {
+      this.#outsideClickController.abort();
+      this.#outsideClickController = null;
+    }
   }
 
   /**
@@ -40,22 +60,40 @@ class HeaderMenu extends Component {
   }
 
   /**
+   * Get the overflow menu
+   */
+  get overflowMenu() {
+    return /** @type {HTMLElement | null} */ (this.refs.overflowMenu?.shadowRoot?.querySelector('[part="overflow"]'));
+  }
+
+  /**
+   * Whether the overflow menu is hovered
+   * @returns {boolean}
+   */
+  get overflowHovered() {
+    return this.refs.overflowMenu?.matches(':hover') ?? false;
+  }
+
+  /**
    * Activate the selected menu item immediately
-   * @param {PointerEvent | FocusEvent} event
+   * @param {PointerEvent | FocusEvent | TouchEvent} event
    */
   activate = (event) => {
-    this.#debouncedDeactivate.cancel();
-
-    if (this.#state.activeItem) {
-      this.#activateHandler(event);
-    } else {
-      this.#debouncedActivateHandler(event);
+    // On touch devices, ignore pointerenter and focus events to prevent double activation
+    const isTouch = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
+    if (isTouch && (event.type === 'pointerenter' || event.type === 'focus')) {
+      return;
     }
+
+    this.#debouncedDeactivate.cancel();
+    this.#debouncedActivateHandler.cancel();
+
+    this.#debouncedActivateHandler(event);
   };
 
   /**
    * Activate the selected menu item with a delay
-   * @param {PointerEvent | FocusEvent} event
+   * @param {PointerEvent | FocusEvent | TouchEvent} event
    */
   #activateHandler = (event) => {
     this.#debouncedDeactivate.cancel();
@@ -70,25 +108,58 @@ class HeaderMenu extends Component {
 
     if (!item || item == this.#state.activeItem) return;
 
-    this.dataset.overflowExpanded = (event.target.slot !== '').toString();
+    const isDefaultSlot = event.target.slot === '';
 
-    this.#deactivate();
+    this.dataset.overflowExpanded = (!isDefaultSlot).toString();
+
+    const previouslyActiveItem = this.#state.activeItem;
+
+    if (previouslyActiveItem) {
+      previouslyActiveItem.ariaExpanded = 'false';
+    }
+
     this.#state.activeItem = item;
     this.ariaExpanded = 'true';
     item.ariaExpanded = 'true';
 
-    const submenu = findSubmenu(item);
+    let submenu = findSubmenu(item);
+    let overflowMenuHeight = this.overflowMenu?.offsetHeight ?? 0;
 
-    if (!submenu) return;
+    if (!submenu && !isDefaultSlot) {
+      submenu = this.overflowMenu;
+    }
 
-    this.style.setProperty('--submenu-height', `${submenu.offsetHeight}px`);
+    const submenuHeight = submenu ? Math.max(submenu.offsetHeight, overflowMenuHeight) : 0;
+
+    this.style.setProperty('--submenu-height', `${submenuHeight}px`);
+    this.style.setProperty('--submenu-opacity', '1');
+
+    // Set up outside click listener for touch devices
+    const isTouch = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
+    if (isTouch) {
+      // Remove any existing listener
+      if (this.#outsideClickController) {
+        this.#outsideClickController.abort();
+      }
+
+      // Add new listener after a small delay to avoid immediate triggering
+      this.#outsideClickController = new AbortController();
+      setTimeout(() => {
+        if (this.#outsideClickController) {
+          document.addEventListener('click', this.#handleOutsideClick, {
+            signal: this.#outsideClickController.signal,
+            capture: true,
+          });
+        }
+      }, 0);
+    }
   };
 
   #debouncedActivateHandler = debounce(this.#activateHandler, ACTIVATE_DELAY);
 
   /**
    * Deactivate the active item after a delay
-   * @param {PointerEvent | FocusEvent} event
+   * @param {PointerEvent | FocusEvent | TouchEvent} event
    */
   deactivate(event) {
     this.#debouncedActivateHandler.cancel();
@@ -100,34 +171,38 @@ class HeaderMenu extends Component {
     // Make sure the item to be deactivated is still the active one. Ideally
     // we cancelled the debounce before the item was changed, but just in case.
     if (item === this.#state.activeItem) {
-      this.#debouncedDeactivate(event);
+      this.#debouncedDeactivate();
     }
   }
 
   /**
-   * Deactivate the active item after a delay
-   * @param {PointerEvent | FocusEvent} event
-   */
-  #debouncedDeactivate = debounce((event) => {
-    this.dataset.overflowExpanded = 'false';
-
-    const item = findMenuItem(event.target);
-
-    // Make sure the item to be deactivated is still the active one. Ideally
-    // we cancelled the debounce before the item was changed, but just in case.
-    if (item != this.#state.activeItem) return;
-
-    this.#deactivate(item);
-  }, DEACTIVATE_DELAY);
-
-  /**
    * Deactivate the active item immediately
-   * @param {HTMLElement | null} [item]
+   * @param {HTMLElement | null} [item] - The item to deactivate (defaults to active item)
+   * @param {boolean} [force=false] - Whether to force deactivation, bypassing hover checks
    */
-  #deactivate = (item = this.#state.activeItem) => {
-    this.style.setProperty('--submenu-height', '0px');
+  #deactivate = (item = this.#state.activeItem, force = false) => {
+    if (!item || item != this.#state.activeItem) return;
 
-    if (!item) return;
+    // Skip hover check if forcing deactivation
+    if (!force && this.overflowHovered) return;
+
+    // Clear any stuck focus/hover states when forcing
+    if (force) {
+      this.refs.overflowMenu?.blur();
+      if (document.activeElement instanceof HTMLElement) {
+        document.activeElement.blur();
+      }
+    }
+
+    // Clean up outside click listener
+    if (this.#outsideClickController) {
+      this.#outsideClickController.abort();
+      this.#outsideClickController = null;
+    }
+
+    this.style.setProperty('--submenu-height', '0px');
+    this.style.setProperty('--submenu-opacity', '0');
+    this.dataset.overflowExpanded = 'false';
 
     this.#state.activeItem = null;
     this.ariaExpanded = 'false';
@@ -136,8 +211,73 @@ class HeaderMenu extends Component {
 
     setTimeout(() => {
       item.removeAttribute('data-animating');
-    }, this.animationDelay);
+    }, Math.max(0, this.animationDelay - 150)); // Start header transition 150ms before submenu finishes
   };
+
+  /**
+   * Deactivate the active item after a delay
+   */
+  #debouncedDeactivate = debounce(this.#deactivate, DEACTIVATE_DELAY);
+
+  /**
+   * Handles touchstart events on menu items.
+   * On mobile, prevents navigation on first tap for items with submenus.
+   * @param {TouchEvent} event - The touchstart event
+   */
+  handleTouchStart = (event) => {
+    if (!(event.target instanceof Element)) return;
+
+    // Find the menu item and check if it has a submenu
+    const menuItem = findMenuItem(event.target);
+    if (!menuItem) return;
+
+    const hasSubmenu = menuItem.getAttribute('aria-haspopup') === 'true';
+    const isMoreButton = event.target.slot === 'more';
+
+    if (hasSubmenu || isMoreButton) {
+      if (menuItem !== this.#state.activeItem) {
+        // First tap: open submenu, prevent navigation
+        event.preventDefault();
+        this.activate(event);
+      } else if (event.target.slot !== 'overflow') {
+        // Already open: toggle closed
+        event.preventDefault();
+        this.#deactivate(this.#state.activeItem, true);
+      }
+    }
+  };
+
+  /**
+   * Handles clicks outside the menu to close it.
+   * Particularly useful for touch devices where users expect to close by tapping outside.
+   * @param {MouseEvent | PointerEvent} event - The click event
+   */
+  #handleOutsideClick = (event) => {
+    if (!(event.target instanceof Element)) return;
+
+    const clickedInsideMenu = this.contains(event.target);
+
+    const clickedInsideOverflow =
+      this.overflowMenu?.contains(event.target) || this.refs.overflowMenu?.contains(event.target);
+
+    let clickedInsideSubmenu = false;
+    if (this.#state.activeItem) {
+      const activeSubmenu = findSubmenu(this.#state.activeItem);
+      if (activeSubmenu) {
+        clickedInsideSubmenu = activeSubmenu.contains(event.target);
+      }
+    }
+
+    if (!clickedInsideMenu && !clickedInsideOverflow && !clickedInsideSubmenu) {
+      this.#deactivate(this.#state.activeItem, true);
+    }
+  };
+
+  /**
+   * AbortController for managing outside click listeners
+   * @type {AbortController | null}
+   */
+  #outsideClickController = null;
 
   /**
    * Preload images that are set to load lazily.
@@ -165,7 +305,7 @@ function findMenuItem(element) {
     return findMenuItem(element.parentElement?.querySelector('[slot="overflow"]'));
   }
 
-  return element?.querySelector('[role="menuitem"]');
+  return element?.querySelector('[ref="menuitem"]');
 }
 
 /**

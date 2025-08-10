@@ -1,11 +1,11 @@
-{% doc %}
+{%- doc -%}
   This snippet is used to render a product card.
   It is used in the product block,featured product block, and the product card block.
 
   @param {product} product_resource - The product to render
   @param {boolean} [show_unit_price] - Whether to show the unit price
   @param {boolean} [show_sale_price_first] - Whether to show the sale price first
-{% enddoc %}
+{%- enddoc -%}
 
 {%- liquid
   assign show_unit_price = show_unit_price | default: false
@@ -14,7 +14,12 @@
   assign price = selected_variant.price
   assign compare_at_price = selected_variant.compare_at_price
 
-  if product_resource == blank and request.design_mode
+  assign show_compare_price = false
+  if compare_at_price > price
+    assign show_compare_price = true
+  endif
+
+  if product_resource == blank
     assign price = 1999
   endif
 
@@ -37,16 +42,28 @@
 -%}
 
 <div ref="priceContainer">
-  {% if show_sale_price_first == false and compare_at_price > price %}
-    <s class="compare-at-price">{{ compare_at_price }}</s>
+  {% if show_sale_price_first == false and show_compare_price %}
+    <span role="group">
+      <span class="visually-hidden">{{ 'content.price_regular' | t }}&nbsp;</span>
+      <span class="compare-at-price">{{- compare_at_price -}}</span>
+    </span>
   {% endif %}
 
-  <span class="price">{{ price | default: '&nbsp;' }}</span>
-
-  {% if show_sale_price_first == true and compare_at_price > price %}
-    <s class="compare-at-price">{{ compare_at_price }}</s>
+  {% if show_compare_price %}
+    <span role="group">
+      <span class="visually-hidden">{{ 'content.price_sale' | t }}&nbsp;</span>
+      <span class="price">{{ price | default: '&nbsp;' }}</span>
+    </span>
+  {% else %}
+    <span class="price">{{ price | default: '&nbsp;' }}</span>
   {% endif %}
 
+  {% if show_sale_price_first == true and show_compare_price %}
+    <span role="group">
+      <span class="visually-hidden">{{ 'content.price_regular' | t }}&nbsp;</span>
+      <span class="compare-at-price">{{- compare_at_price -}}</span>
+    </span>
+  {% endif %}
   {%- if selected_variant.unit_price and show_unit_price %}
     {%- liquid
       if product.handle == closest.product.handle and settings.currency_code_enabled_product_pages
@@ -57,6 +74,6 @@
         assign unit_price = selected_variant.unit_price | money
       endif
     -%}
-    {% render 'unit-price', variant: selected_variant, price: unit_price %}
+    {% render 'unit-price', price: unit_price, measurement: selected_variant.unit_price_measurement %}
   {%- endif -%}
 </div>

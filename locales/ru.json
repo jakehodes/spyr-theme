@@ -27,51 +27,10 @@
       "error_heading": "Измените следующие элементы:"
     },
     "unit_price": {
-      "per_item": {
-        "single": "{{price}} за шт.",
-        "one": "{{price}} за {{count}} ед. товара",
-        "other": "{{price}} за {{count}} ед. товара",
-        "few": "{{price}} за {{count}} ед. товара",
-        "many": "{{price}} за {{count}} ед. товара"
-      },
-      "per_unit": {
-        "single": "{{price}}/{{unit}}",
-        "one": "{{price}}/{{count}}{{unit}}",
-        "other": "{{price}}/{{count}}{{unit}}",
-        "few": "{{price}}/{{count}}{{unit}}",
-        "many": "{{price}}/{{count}}{{unit}}"
-      },
-      "per_unit_accessibility": {
-        "single": "{{price}} за {{unit}}",
-        "one": "{{price}} за {{count}}{{unit}}",
-        "other": "{{price}} за {{count}}{{unit}}",
-        "few": "{{price}} за {{count}}{{unit}}",
-        "many": "{{price}} за {{count}}{{unit}}"
-      },
-      "unit": {
-        "mg": "мг",
-        "g": "г",
-        "kg": "кг",
-        "ml": "мл",
-        "cl": "сл",
-        "l": "л",
-        "m3": "м³",
-        "mm": "мм",
-        "cm": "см",
-        "m": "м",
-        "m2": "м²",
-        "oz": "унц.",
-        "lb": "фунт.",
-        "floz": "жидк. унц.",
-        "pt": "пинт.",
-        "qt": "кварт.",
-        "gal": "гал.",
-        "in": "дюйм.",
-        "ft": "фут.",
-        "yd": "ярд.",
-        "ft2": "кв. фут.",
-        "item": "ед. товара"
-      }
+      "per_item": {},
+      "per_unit": {},
+      "per_unit_accessibility": {},
+      "unit": {}
     }
   },
   "accessibility": {
@@ -93,7 +52,7 @@
     "search_results_count": "Найдено {{ count }} результата(-ов) по запросу «{{ query }}»",
     "search_results_no_results": "По запросу «{{ query }}» ничего не найдено",
     "filters": "Фильтры",
-    "account": "Учетная запись",
+    "account": "Скрыть меню учетной записи",
     "cart": "Корзина",
     "cart_count": "Всего товаров в корзине",
     "filter_count": {
@@ -109,9 +68,17 @@
     "loading_product_recommendations": "Загрузка рекомендаций товаров",
     "discount": "Применить промокод",
     "discount_applied": "Примененный промокод : {{ code }}",
-    "open_cart_drawer": "Открытый ящик тележки",
+    "open_cart_drawer": "Открыть корзину",
     "inventory_status": "Статус ассортимента",
-    "pause_video": "Приостановить видео"
+    "pause_video": "Приостановить видео",
+    "find_country": "Найти страну",
+    "localization_region_and_language": "Открыть выбор региона и языка",
+    "open_search_modal": "Открыть поиск",
+    "decrease_quantity": "Убрать позиции",
+    "increase_quantity": "Добавить позиции",
+    "quantity": "Количество",
+    "rating": "Рейтинг этого продукта {{ rating }} из 5",
+    "nested_product": "{{ product_title }} для товара \"{{ parent_title }}\""
   },
   "actions": {
     "add_to_cart": "Добавить в корзину",
@@ -150,7 +117,9 @@
     "apply": "Применить",
     "sign_in_options": "Другие способы входа",
     "sign_up": "Регистрация",
-    "open_image_in_full_screen": "Открыть изображение во весь экран"
+    "open_image_in_full_screen": "Открыть изображение во весь экран",
+    "sort": "Сортировать",
+    "show_all_options": "Показать все варианты"
   },
   "content": {
     "reviews": "отз.",
@@ -167,6 +136,7 @@
     "seller_note": "Особые примечания",
     "cart_subtotal": "Промежуточный итог",
     "discounts": "Скидки",
+    "discount": "Скидка",
     "duties_and_taxes_included_shipping_at_checkout_with_policy_html": "Пошлины и налоги включены. Скидки и <a href=\"{{ link }}\">стоимость доставки</a> рассчитываются при оформлении заказа.",
     "duties_and_taxes_included_shipping_at_checkout_without_policy": "Пошлины и налоги включены. Скидки и стоимость доставки рассчитываются при оформлении заказа.",
     "taxes_included_shipping_at_checkout_with_policy_html": "Налоги включены. Скидки и <a href=\"{{ link }}\">стоимость доставки</a> рассчитываются при оформлении заказа.",
@@ -227,7 +197,7 @@
     "featured_products": "Рекомендуемые продукты",
     "filters": "Фильтры",
     "no_products_found": "Продукты не найдены.",
-    "price_filter": "Максимальная цена: {{ price }}",
+    "price_filter_html": "Максимальная цена: {{ price }}",
     "use_fewer_filters_html": "Попробуйте использовать меньше фильтров или <a class=\"{{ class }}\" href=\"{{ link }}\">сбросьте все фильтры</a>.",
     "search": "Поиск",
     "search_results_no_results_check_spelling": "По запросу «{{ terms }}» ничего не найдено. Проверьте правописание или выберите другие слова либо фразу.",
@@ -263,7 +233,12 @@
       "other": "Осталось: {{ count }}",
       "few": "Осталось: {{ count }}",
       "many": "Осталось: {{ count }}"
-    }
+    },
+    "powered_by": "Этот магазин работает на платформе",
+    "store_owner_link_html": "Вы владелец магазина? <a href=\"{{ link }}\">Войдите здесь</a>",
+    "shipping_discount_error": "Скидки на доставку отображаются при оформлении и оплате заказа после добавления адреса",
+    "discount_code_error": "Код скидки не может быть применен к вашей корзине",
+    "shipping_policy": "Стоимость доставки рассчитывается при оформлении заказа."
   },
   "gift_cards": {
     "issued": {

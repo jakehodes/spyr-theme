@@ -9,6 +9,7 @@
  */
 {
   "names": {
+    "404": "404",
     "borders": "Kanter",
     "collapsible_row": "Række, der kan skjules",
     "colors": "Farver",
@@ -122,12 +123,11 @@
     "search_input": "Søgeinput",
     "search_results": "Søgeresultater",
     "read_only": "Skrivebeskyttet",
-    "404": "404",
     "collections_bento": "Kollektionsliste: Bento",
     "faq_section": "Ofte stillede spørgsmål",
     "hero": "Hero",
     "jumbo_text": "Jumbotekst",
-    "product_list": "Produktliste",
+    "product_list": "Fremhævet kollektion",
     "spacer": "Afstandsstykke",
     "video_section": "Video",
     "product_title": "Produkttitel",
@@ -151,7 +151,6 @@
     "editorial": "Redaktionel",
     "editorial_jumbo_text": "Redaktionel: Jumbo-tekst",
     "hero_marquee": "Hero: Lysavis",
-    "hero_large_logo": "Hero: Stort logo",
     "input_fields": "Indtastningsfelter",
     "local_pickup": "Lokal afhentning",
     "marquee_section": "Lysavis",
@@ -162,14 +161,18 @@
     "policy_list": "Links til politikker",
     "prices": "Priser",
     "product_list_button": "Knappen Se alle",
-    "products_carousel": "Produktliste: Karrusel",
-    "products_editorial": "Produktliste: redaktionel",
-    "products_grid": "Produktliste: Gitter",
+    "products_carousel": "Fremhævet kollektion: Karrusel",
+    "products_editorial": "Fremhævet kollektion: Redaktionel",
+    "products_grid": "Fremhævet kollektion: Gitter",
     "social_link": "SoMe-link",
     "split_showcase": "Opdel udstilling",
     "variant_pickers": "Variantvælgere",
     "view_all_button": "Se alle",
-    "pills": "Etiketter"
+    "pills": "Etiketter",
+    "large_logo": "Stort logo",
+    "product_inventory": "Produktlager",
+    "description": "Beskrivelse",
+    "featured_image": "Udvalgt billede"
   },
   "settings": {
     "alignment": "Justering",
@@ -484,7 +487,22 @@
     "vertical_padding": "Lodret indre margen",
     "visibility": "Synlighed",
     "product_corner_radius": "Hjørneradius på produkt",
-    "card_corner_radius": "Hjørneradius på kort"
+    "card_corner_radius": "Hjørneradius på kort",
+    "alignment_mobile": "Justering for mobil",
+    "animation_repeat": "Gentag animation",
+    "blurred_reflection": "Sløret refleksion",
+    "card_hover_effect": "Kortsvæveeffekt",
+    "effects": "Effekter",
+    "inventory_threshold": "Lav grænse for lagerbeholdning",
+    "reflection_opacity": "Refleksionens uigennemsigtighed",
+    "show_inventory_quantity": "Vis lav lagermængde",
+    "transition_to_main_product": "Overgang fra produktkort til produktside",
+    "show_second_image_on_hover": "Vis sekundært billede, når der peges",
+    "media": "Medie",
+    "product_card_carousel": "Vis karrusel",
+    "media_fit": "Medietilpasning",
+    "scroll_speed": "Tid til næste meddelelse",
+    "show_powered_by_shopify": "Vis \"Powered by Shopify\""
   },
   "options": {
     "adapt_to_image": "Tilpas til billede",
@@ -751,7 +769,12 @@
     "social_youtube": "Socialt medie: YouTube",
     "spotlight": "Spotlight",
     "standard": "Standard",
-    "subheading": "Underoverskrift"
+    "subheading": "Underoverskrift",
+    "blur": "Slør",
+    "lift": "Løft",
+    "reveal": "Vis",
+    "scale": "Skaler",
+    "subtle_zoom": "Zoom"
   },
   "content": {
     "advanced": "Avanceret",
@@ -836,7 +859,25 @@
     "manage_policies": "[Administrer politikker](/admin/settings/legal)",
     "product_page": "Produktside",
     "text": "Tekst",
-    "thumbnails": "Miniaturer"
+    "thumbnails": "Miniaturer",
+    "app_required_for_ratings": "Der kræves en app til produktbedømmelser. [Få mere at vide](https://help.shopify.com/manual/apps)",
+    "icon": "Ikon",
+    "manage_store_name": "[Administrer butiksnavn](/admin/settings/general?edit=storeName)",
+    "resource_reference_collection_card": "Viser kollektion fra overordnet afsnit",
+    "resource_reference_collection_card_image": "Viser billede fra overordnet kollektion",
+    "resource_reference_collection_title": "Viser titel fra overordnet kollektion",
+    "resource_reference_product": "Forbindes automatisk til overordnet produkt",
+    "resource_reference_product_card": "Viser produkt fra overordnet afsnit",
+    "resource_reference_product_inventory": "Viser lagerbeholdning fra overordnet produkt",
+    "resource_reference_product_price": "Viser pris fra overordnet produkt",
+    "resource_reference_product_recommendations": "Viser anbefalinger baseret på overordnet produkt",
+    "resource_reference_product_review": "Viser anmeldelser fra overordnet produkt",
+    "resource_reference_product_swatches": "Viser prøver fra overordnet produkt",
+    "resource_reference_product_title": "Viser titel fra overordnet produkt",
+    "resource_reference_product_variant_picker": "Viser varianter fra overordnet produkt",
+    "resource_reference_product_media": "Viser medie fra overordnet produkt",
+    "product_media": "Produktmedier",
+    "section_link": "Afsnitslink"
   },
   "html_defaults": {
     "share_information_about_your": "<p>Del oplysninger om dit brand med dine kunder. Beskriv et produkt, del meddelelser, eller byd velkommen til din butik.</p>"
@@ -873,19 +914,9 @@
     "aspect_ratio_adjusted": "Justeret i nogle layouts",
     "auto_open_cart_drawer": "Når indkøbskurvskuffen er aktiveret, åbner den automatisk, når der lægges et produkt i indkøbskurven.",
     "custom_liquid": "Tilføj appkodestykker eller anden kode for at oprette avancerede tilpasninger. [Få mere at vide](https://shopify.dev/docs/api/liquid)",
-    "pills_usage": "Bruges til anvendte filtre, rabatkoder og søgeforslag"
-  },
-  "github": {
-    "announcement_bar": "[Github-problem](https://github.com/Shopify/horizon/issues/2987)",
-    "hero": "[Github-problem](https://github.com/Shopify/horizon/issues/2978)",
-    "marquee": "[Github-problem](https://github.com/Shopify/horizon/issues/2979)",
-    "pull_quote": "[Github-problem](https://github.com/Shopify/horizon/issues/2980)",
-    "media_with_content": "[Github-problem](https://github.com/Shopify/horizon/issues/2981)",
-    "alternating_content_rows": "[Github-problem](https://github.com/Shopify/horizon/issues/2982)",
-    "collection_list": "[Github-problem](https://github.com/Shopify/horizon/issues/2983)",
-    "product_list": "[Github-problem](https://github.com/Shopify/horizon/issues/2984)",
-    "featured_product": "[Github-problem](https://github.com/Shopify/horizon/issues/2985)",
-    "content_swimlane": "[Github-problem](https://github.com/Shopify/horizon/issues/2986)"
+    "pills_usage": "Bruges til anvendte filtre, rabatkoder og søgeforslag",
+    "applies_on_image_only": "Gælder kun for billeder",
+    "hover_effects": "Gælder for produkter og kollektionskort"
   },
   "categories": {
     "basic": "Basic",
@@ -897,7 +928,7 @@
     "layout": "Layout",
     "links": "Links",
     "product": "Produkt",
-    "product_list": "Produktliste",
+    "product_list": "Fremhævet kollektion",
     "banners": "Bannere",
     "collections": "Kollektioner",
     "custom": "Tilpasset",

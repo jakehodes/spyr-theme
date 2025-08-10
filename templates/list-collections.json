@@ -6,10 +6,11 @@
  * or related systems. Please exercise caution as any changes
  * made to this file may be overwritten.
  * ------------------------------------------------------------
- */{
+ */
+{
   "sections": {
     "collection_list_KreTXe": {
-      "type": "collection-list",
+      "type": "main-collection-list",
       "blocks": {
         "group_T9Emrg": {
           "type": "group",
@@ -81,11 +82,10 @@
           ]
         },
         "static-collection-card": {
-          "type": "collection-card",
+          "type": "_collection-card",
           "name": "t:names.collection_card",
           "static": true,
           "settings": {
-            "collection": "{{ closest.collection }}",
             "placement": "below_image",
             "horizontal_alignment": "flex-start",
             "vertical_alignment": "flex-start",
@@ -98,26 +98,26 @@
             "border_radius": 0
           },
           "blocks": {
-            "collection_title_pAw4mN": {
-              "type": "collection-title",
-              "name": "t:names.collection_title",
+            "text_i9hEXf": {
+              "type": "text",
+              "name": "t:names.text",
               "settings": {
-                "collection": "{{ closest.collection }}",
-                "width": "fit-content",
+                "text": "<p>{{ closest.collection.title }}</p>",
+                "width": "100%",
                 "max_width": "normal",
                 "alignment": "left",
                 "type_preset": "rte",
-                "font": "var(--font-body--family)",
-                "font_size": "1rem",
+                "font": "var(--font-primary--family)",
+                "font_size": "",
                 "line_height": "normal",
                 "letter_spacing": "normal",
                 "case": "none",
                 "wrap": "pretty",
-                "color": "var(--color-foreground)",
+                "color": "",
                 "background": false,
-                "background_color": "#00000026",
+                "background_color": "#ffffff",
                 "corner_radius": 0,
-                "padding-block-start": 0,
+                "padding-block-start": 6,
                 "padding-block-end": 0,
                 "padding-inline-start": 0,
                 "padding-inline-end": 0
@@ -128,7 +128,6 @@
               "type": "_collection-card-image",
               "static": true,
               "settings": {
-                "collection": "{{ closest.collection }}",
                 "image_ratio": "square",
                 "toggle_overlay": false,
                 "overlay_color": "#00000026",
@@ -143,14 +142,14 @@
             }
           },
           "block_order": [
-            "collection_title_pAw4mN"
+            "text_i9hEXf"
           ]
         }
       },
       "block_order": [
         "group_T9Emrg"
       ],
-      "name": "t:names.collections_grid",
+      "name": "Collection list",
       "settings": {
         "layout_type": "grid",
         "carousel_on_mobile": false,

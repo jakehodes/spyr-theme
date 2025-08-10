@@ -16,7 +16,6 @@
           "type": "_product-media-gallery",
           "static": true,
           "settings": {
-            "product": "{{ closest.product }}",
             "media_presentation": "carousel",
             "media_columns": "two",
             "image_gap": 1,
@@ -27,9 +26,9 @@
             "thumbnail_position": "bottom",
             "thumbnail_width": 44,
             "aspect_ratio": "1",
+            "constrain_to_viewport": false,
             "media_radius": 0,
             "extend_media": true,
-            "constrain_to_viewport": false,
             "zoom": true,
             "video_loop": false,
             "hide_variants": false,
@@ -44,12 +43,12 @@
           "type": "_product-details",
           "static": true,
           "settings": {
-            "gap": 0,
-            "sticky_details_desktop": true,
             "width": "custom",
             "custom_width": 92,
             "width_mobile": "fill",
             "custom_width_mobile": 100,
+            "gap": 0,
+            "sticky_details_desktop": true,
             "inherit_color_scheme": true,
             "color_scheme": "",
             "background_media": "none",
@@ -163,7 +162,6 @@
                 "price_XqcpTF": {
                   "type": "price",
                   "settings": {
-                    "product": "{{ closest.product }}",
                     "show_sale_price_first": true,
                     "show_installments": true,
                     "show_tax_info": false,
@@ -259,7 +257,6 @@
                 "variant_picker_KePPVa": {
                   "type": "variant-picker",
                   "settings": {
-                    "product": "{{ closest.product }}",
                     "variant_style": "buttons",
                     "show_swatches": true,
                     "alignment": "left",
@@ -273,7 +270,6 @@
                 "buy_buttons_6p8c63": {
                   "type": "buy-buttons",
                   "settings": {
-                    "product": "{{ closest.product }}",
                     "stacking": false,
                     "show_pickup_availability": false,
                     "padding-block-start": 0,
@@ -285,16 +281,13 @@
                     "quantity": {
                       "type": "quantity",
                       "static": true,
-                      "settings": {
-                        "product": "{{ closest.product }}"
-                      },
+                      "settings": {},
                       "blocks": {}
                     },
                     "add-to-cart": {
                       "type": "add-to-cart",
                       "static": true,
                       "settings": {
-                        "product": "{{ closest.product }}",
                         "style_class": "button"
                       },
                       "blocks": {}
@@ -303,9 +296,7 @@
                       "type": "accelerated-checkout",
                       "disabled": true,
                       "static": true,
-                      "settings": {
-                        "product": "{{ closest.product }}"
-                      },
+                      "settings": {},
                       "blocks": {}
                     }
                   },
@@ -618,7 +609,6 @@
         }
       },
       "settings": {
-        "product": "{{ closest.product }}",
         "content_width": "content-full-width",
         "desktop_media_position": "left",
         "equal_columns": true,
@@ -1590,7 +1580,6 @@
               "name": "t:names.product_list_button",
               "settings": {
                 "label": "View all",
-                "collection": "rise-ingredients",
                 "open_in_new_tab": false,
                 "style_class": "link",
                 "width": "fit-content",
@@ -1607,11 +1596,10 @@
           ]
         },
         "static-product-card": {
-          "type": "product-card",
+          "type": "_product-card",
           "name": "t:names.product_card",
           "static": true,
           "settings": {
-            "product": "{{ closest.product }}",
             "product_card_gap": 8,
             "inherit_color_scheme": true,
             "color_scheme": "",
@@ -1629,7 +1617,6 @@
               "type": "_product-card-gallery",
               "name": "t:names.product_image",
               "settings": {
-                "product": "{{ closest.product }}",
                 "image_ratio": "portrait",
                 "border": "none",
                 "border_width": 1,
@@ -1643,7 +1630,7 @@
               "blocks": {}
             },
             "group_xqUcxB": {
-              "type": "group",
+              "type": "_product-card-group",
               "name": "t:names.group",
               "settings": {
                 "link": "",
@@ -1685,7 +1672,6 @@
                   "type": "product-title",
                   "name": "t:names.product_title",
                   "settings": {
-                    "product": "{{ closest.product }}",
                     "width": "100%",
                     "max_width": "normal",
                     "alignment": "left",
@@ -1706,37 +1692,10 @@
                     "padding-inline-end": 0
                   },
                   "blocks": {}
-                },
-                "product_description_jjfAXM": {
-                  "type": "product-description",
-                  "name": "t:names.product_description",
-                  "settings": {
-                    "text": "{{ closest.product.description }}",
-                    "width": "100%",
-                    "max_width": "normal",
-                    "alignment": "left",
-                    "type_preset": "rte",
-                    "font": "var(--font-body--family)",
-                    "font_size": "1rem",
-                    "line_height": "normal",
-                    "letter_spacing": "normal",
-                    "case": "none",
-                    "wrap": "pretty",
-                    "color": "var(--color-foreground)",
-                    "background": false,
-                    "background_color": "#00000026",
-                    "corner_radius": 0,
-                    "padding-block-start": 0,
-                    "padding-block-end": 0,
-                    "padding-inline-start": 0,
-                    "padding-inline-end": 0
-                  },
-                  "blocks": {}
                 }
               },
               "block_order": [
-                "product_title_PXC6rk",
-                "product_description_jjfAXM"
+                "product_title_PXC6rk"
               ]
             }
           },
@@ -2514,7 +2473,6 @@
             },
             "accordion_row_pNbkwX": {
               "type": "_accordion-row",
-              "name": "t:names.accordion_dash_row",
               "settings": {
                 "heading": "What kind of benefits can I expect from taking Spyr?",
                 "open_by_default": false
@@ -2553,7 +2511,6 @@
             },
             "accordion_row_hFLNhw": {
               "type": "_accordion-row",
-              "name": "t:names.accordion_dash_row",
               "settings": {
                 "heading": "What makes Spyr Rise different from other nutritional products?",
                 "open_by_default": false
@@ -2592,7 +2549,6 @@
             },
             "accordion_row_mKjjDq": {
               "type": "_accordion-row",
-              "name": "t:names.accordion_dash_row",
               "settings": {
                 "heading": "What makes Spyr Rise different from other nutritional products?",
                 "open_by_default": false
@@ -2796,7 +2752,6 @@
             },
             "accordion_row_X9kAKa": {
               "type": "_accordion-row",
-              "name": "t:names.accordion_dash_row",
               "settings": {
                 "heading": "B Vitamins Complex",
                 "open_by_default": false
@@ -2835,7 +2790,6 @@
             },
             "accordion_row_kPbUcV": {
               "type": "_accordion-row",
-              "name": "t:names.accordion_dash_row",
               "settings": {
                 "heading": "Electrolyte System",
                 "open_by_default": false
@@ -2874,7 +2828,6 @@
             },
             "accordion_row_eKCtQA": {
               "type": "_accordion-row",
-              "name": "t:names.accordion_dash_row",
               "settings": {
                 "heading": "Amino Acids",
                 "open_by_default": false

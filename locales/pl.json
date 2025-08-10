@@ -27,51 +27,10 @@
       "error_heading": "Dostosuj następujące dane:"
     },
     "unit_price": {
-      "per_item": {
-        "single": "{{price}} za szt.",
-        "one": "{{price}} za {{count}} szt.",
-        "other": "{{price}} za {{count}} szt.",
-        "few": "{{price}} za {{count}} szt.",
-        "many": "{{price}} za {{count}} szt."
-      },
-      "per_unit": {
-        "single": "{{price}}/{{unit}}",
-        "one": "{{price}}/{{count}} {{unit}}",
-        "other": "{{price}}/{{count}} {{unit}}",
-        "few": "{{price}}/{{count}} {{unit}}",
-        "many": "{{price}}/{{count}} {{unit}}"
-      },
-      "per_unit_accessibility": {
-        "single": "{{price}} za {{unit}}",
-        "one": "{{price}} za {{count}} {{unit}}",
-        "other": "{{price}} za {{count}} {{unit}}",
-        "few": "{{price}} za {{count}} {{unit}}",
-        "many": "{{price}} za {{count}} {{unit}}"
-      },
-      "unit": {
-        "mg": "mg",
-        "g": "g",
-        "kg": "kg",
-        "ml": "ml",
-        "cl": "cl",
-        "l": "D",
-        "m3": "m³",
-        "mm": "mm",
-        "cm": "cm",
-        "m": "m",
-        "m2": "m²",
-        "oz": "oz",
-        "lb": "lb",
-        "floz": "fl oz",
-        "pt": "pt",
-        "qt": "qt",
-        "gal": "gal",
-        "in": "cal.",
-        "ft": "ft",
-        "yd": "yd",
-        "ft2": "ft²",
-        "item": "szt."
-      }
+      "per_item": {},
+      "per_unit": {},
+      "per_unit_accessibility": {},
+      "unit": {}
     }
   },
   "accessibility": {
@@ -93,7 +52,7 @@
     "search_results_count": "Znaleziono wyniki wyszukiwania ({{ count }}) dla „{{ query }}”",
     "search_results_no_results": "Nie znaleziono wyników dla „{{ query }}”",
     "filters": "Filtry",
-    "account": "Konto",
+    "account": "Otwórz menu konta",
     "cart": "Koszyk",
     "cart_count": "Łączna liczba pozycji w koszyku",
     "filter_count": {
@@ -109,8 +68,17 @@
     "loading_product_recommendations": "Wczytywanie polecanych produktów",
     "discount": "Zastosuj kod rabatowy",
     "discount_applied": "Zastosowany kod rabatowy: {{ code }}",
-    "open_cart_drawer": "Otwórz szufladę koszyka",
-    "pause_video": "Zatrzymaj film"
+    "open_cart_drawer": "Otwórz koszyk",
+    "pause_video": "Zatrzymaj film",
+    "inventory_status": "Stan zapasów",
+    "find_country": "Znajdź kraj",
+    "localization_region_and_language": "Otwórz region i selektor języka",
+    "open_search_modal": "Otwórz wyszukiwanie",
+    "decrease_quantity": "Zmniejsz ilość",
+    "increase_quantity": "Zwiększ ilość",
+    "rating": "Ocena tego produktu to: {{ rating }} na 5",
+    "quantity": "Ilość",
+    "nested_product": "{{ product_title }}: {{ parent_title }}"
   },
   "actions": {
     "add_to_cart": "Dodaj do koszyka",
@@ -147,7 +115,11 @@
     "enter_password": "Wpisz hasło",
     "view_store_information": "Wyświetl informacje o sklepie",
     "apply": "Zastosuj",
-    "open_image_in_full_screen": "Otwórz obraz w trybie pełnoekranowym"
+    "open_image_in_full_screen": "Otwórz obraz w trybie pełnoekranowym",
+    "sign_in_options": "Inne opcje logowania",
+    "sign_up": "Zarejestruj się",
+    "sort": "Sortuj",
+    "show_all_options": "Pokaż wszystkie opcje"
   },
   "content": {
     "reviews": "recenzje",
@@ -164,6 +136,7 @@
     "seller_note": "Specjalne instrukcje",
     "cart_subtotal": "Suma częściowa",
     "discounts": "Rabaty",
+    "discount": "Rabat",
     "duties_and_taxes_included_shipping_at_checkout_with_policy_html": "Z wliczonymi cłami i podatkami. Obliczenie rabatów i <a href=\"{{ link }}\">wysyłki</a> przy realizacji zakupu.",
     "duties_and_taxes_included_shipping_at_checkout_without_policy": "Z wliczonymi cłami i podatkami. Obliczenie rabatów i wysyłki przy realizacji zakupu.",
     "taxes_included_shipping_at_checkout_with_policy_html": "Z wliczonymi podatkami. Obliczenie rabatów i <a href=\"{{ link }}\">wysyłki</a> przy realizacji zakupu.",
@@ -226,7 +199,7 @@
     "price_from": "Od {{ price }}",
     "filters": "Filtry",
     "no_products_found": "Nie znaleziono produktów.",
-    "price_filter": "Najwyższa cena to {{ price }}",
+    "price_filter_html": "Najwyższa cena to {{ price }}",
     "use_fewer_filters_html": "Spróbuj użyć mniej filtrów lub <a class=\"{{ class }}\" href=\"{{ link }}\">wyczyść wszystkie filtry</a>.",
     "blog_details_separator": "|",
     "account_title": "Konto",
@@ -248,7 +221,24 @@
     "taxes_included_shipping_at_checkout_with_policy_without_discounts_html": "Z wliczonymi podatkami. Koszt wysyłki jest obliczany przy realizacji zakupu.",
     "taxes_included_shipping_at_checkout_without_policy_without_discounts": "Z wliczonymi podatkami. Koszt wysyłki jest obliczany przy realizacji zakupu.",
     "wrong_password": "Hasło nieprawidłowe",
-    "view_more_details": "Wyświetl więcej szczegółów"
+    "view_more_details": "Wyświetl więcej szczegółów",
+    "powered_by": "Ten sklep będzie obsługiwany przez",
+    "store_owner_link_html": "Czy jesteś właścicielem sklepu? <a href=\"{{ link }}\">Zaloguj się tutaj</a>",
+    "shipping_discount_error": "Rabaty na wysyłkę są widoczne przy realizacji zakupu, gdy dodany zostanie adres",
+    "discount_code_error": "Nie można dodać kodu rabatowego do Twojego koszyka",
+    "inventory_low_stock": "Niski poziom zapasu",
+    "inventory_in_stock": "W magazynie",
+    "inventory_out_of_stock": "Zapas wyczerpany",
+    "page_placeholder_title": "Tytuł strony",
+    "page_placeholder_content": "Wybierz stronę, aby wyświetlić jej zawartość.",
+    "placeholder_image": "Obraz symbolu zastępczego",
+    "shipping_policy": "Koszt wysyłki obliczany przy realizacji zakupu.",
+    "inventory_low_stock_show_count": {
+      "one": "Pozostało: {{ count }}",
+      "other": "Pozostało: {{ count }}",
+      "few": "Pozostało: {{ count }}",
+      "many": "Pozostało: {{ count }}"
+    }
   },
   "gift_cards": {
     "issued": {
@@ -269,12 +259,16 @@
       "add_to_cart": "Dodaj do koszyka",
       "adding_to_cart": "Trwa dodawanie...",
       "added_to_cart": "Dodano do koszyka",
-      "add_to_cart_error": "Błąd podczas dodawania do koszyka"
+      "add_to_cart_error": "Błąd podczas dodawania do koszyka",
+      "sold_out": "Wyprzedane",
+      "unavailable": "Niedostępny"
     }
   },
   "placeholders": {
     "password": "Hasło",
-    "search": "Szukaj"
+    "search": "Szukaj",
+    "product_title": "Tytuł produktu",
+    "collection_title": "Tytuł kolekcji"
   },
   "fields": {
     "separator": "do"

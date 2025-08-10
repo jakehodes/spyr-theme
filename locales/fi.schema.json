@@ -9,6 +9,7 @@
  */
 {
   "names": {
+    "404": "404",
     "borders": "Reunukset",
     "collapsible_row": "Pienenettävä rivi",
     "colors": "Värit",
@@ -103,7 +104,7 @@
     "product_grid_main": "Tuoteruudukko",
     "product_image": "Tuotekuva",
     "product_information": "Tuotetiedot",
-    "product_list": "Tuoteluettelo",
+    "product_list": "Esittelykokoelma",
     "product_review_stars": "Arvion tähdet",
     "quantity": "Määrä",
     "row": "Rivi",
@@ -124,7 +125,6 @@
     "search_input": "Hakusyöte",
     "search_results": "Hakutulokset",
     "read_only": "Vain luku",
-    "404": "404",
     "collection_title": "Kokoelman nimi",
     "collections_bento": "Kokoelmaluettelo: bento",
     "faq_section": "Usein kysyttyä",
@@ -151,7 +151,6 @@
     "editorial": "Editoriaali",
     "editorial_jumbo_text": "Editoriaali: jumboteksti",
     "hero_marquee": "Hero: markiisi",
-    "hero_large_logo": "Hero: suuri logo",
     "input_fields": "Syötekentät",
     "local_pickup": "Paikallinen nouto",
     "marquee_section": "Markiisi",
@@ -162,14 +161,18 @@
     "policy_list": "Käytäntöjen linkit",
     "prices": "Hinnat",
     "product_list_button": "Näytä kaikki ‑painike",
-    "products_carousel": "Tuoteluettelo: karuselli",
-    "products_editorial": "Tuoteluettelo: editoriaali",
-    "products_grid": "Tuoteluettelo: ruudukko",
+    "products_carousel": "Esittelykokoelma: karuselli",
+    "products_editorial": "Esittelykokoelma: editoriaali",
+    "products_grid": "Esittelykokoelma: ruudukko",
     "product_inventory": "Tuotevarasto",
     "social_link": "Sosiaalisen median linkki",
     "split_showcase": "Jaettu esittely",
     "variant_pickers": "Versionvalitsimet",
-    "pills": "Pillerikuvakkeet"
+    "pills": "Pillerikuvakkeet",
+    "product_title": "Tuotteen nimi",
+    "large_logo": "Suuri logo",
+    "description": "Kuvaus",
+    "featured_image": "Esittelykuva"
   },
   "settings": {
     "alignment": "Tasaus",
@@ -487,7 +490,19 @@
     "vertical_padding": "Pystytäyte",
     "visibility": "Näkyvyys",
     "product_corner_radius": "Tuotteen kulman säde",
-    "card_corner_radius": "Kortin kulman säde"
+    "card_corner_radius": "Kortin kulman säde",
+    "animation_repeat": "Toistuva animaatio",
+    "blurred_reflection": "Sumennettu heijastus",
+    "card_hover_effect": "Kortin osoitusefekti",
+    "effects": "Efektit",
+    "reflection_opacity": "Heijastuksen peittävyys",
+    "transition_to_main_product": "Siirtymä tuotekortista tuotesivuun",
+    "media": "Media",
+    "product_card_carousel": "Näytä karuselli",
+    "show_second_image_on_hover": "Näytä toinen kuva osoitettaessa",
+    "media_fit": "Median sovitus",
+    "scroll_speed": "Aikaa seuraavaan ilmoitukseen",
+    "show_powered_by_shopify": "Näytä Powered by Shopify"
   },
   "options": {
     "adapt_to_image": "Sovita kuvaan",
@@ -754,7 +769,12 @@
     "social_youtube": "Some: YouTube",
     "spotlight": "Spotlight",
     "standard": "Normaali",
-    "subheading": "Alaotsikko"
+    "subheading": "Alaotsikko",
+    "blur": "Sumeus",
+    "lift": "Nosto",
+    "reveal": "Paljastus",
+    "scale": "Skaalaus",
+    "subtle_zoom": "Zoomaus"
   },
   "content": {
     "advanced": "Kehittynyt",
@@ -829,7 +849,6 @@
     "carousel": "Karuselli",
     "colors": "Värit",
     "collection_page": "Kokoelmasivu",
-    "copyright_info": "Lisätietoja [tekijänoikeusilmoituksen muokkaamisesta](https://help.shopify.com/manual/online-store/themes/customizing-themes/remove-powered-by-shopify-message)",
     "customer_account": "Asiakastili",
     "edit_empty_state_collection_in_theme_settings": "Muokkaa tyhjän tilan kokoelmaa kohdassa [teema-asetukset](/editor?context=theme&category=search)",
     "grid_layout": "Ruudukkoasettelu",
@@ -839,7 +858,25 @@
     "manage_policies": "[Hallinnoi käytäntöjä](/admin/settings/legal)",
     "product_page": "Tuotesivu",
     "text": "Teksti",
-    "thumbnails": "Pikkukuvat"
+    "thumbnails": "Pikkukuvat",
+    "app_required_for_ratings": "Tuotearviot edellyttävät sovellusta. [Lue lisää](https://help.shopify.com/manual/apps)",
+    "icon": "Kuvake",
+    "manage_store_name": "[Hallitse kaupan nimeä](/admin/settings/general?edit=storeName)",
+    "resource_reference_collection_card": "Esittää ylätason kokoelman",
+    "resource_reference_collection_card_image": "Esittää kuvan ylätason kokoelmasta",
+    "resource_reference_collection_title": "Esittää ylätason kokoelman otsikon",
+    "resource_reference_product": "Automaattinen liitäntä ylätason tuotteeseen",
+    "resource_reference_product_card": "Esittää tuotteen ylätason osiosta",
+    "resource_reference_product_inventory": "Esittää ylätason tuotteen varaston",
+    "resource_reference_product_price": "Esittää ylätason tuotteen hinnan",
+    "resource_reference_product_recommendations": "Näyttää suosituksia ylätason tuotteen pohjalta",
+    "resource_reference_product_review": "Esittää arvosteluja ylätason tuotteesta",
+    "resource_reference_product_swatches": "Esittää ylätason tuotteen väriruutuja",
+    "resource_reference_product_title": "Esittää ylätason tuotteen otsikon",
+    "resource_reference_product_variant_picker": "Esittää ylätason tuotteen versioita",
+    "resource_reference_product_media": "Näyttää mediaa ylätason tuotteesta",
+    "product_media": "Tuotemediat",
+    "section_link": "Osiolinkki"
   },
   "html_defaults": {
     "share_information_about_your": "<p>Kerro brändiäsi koskevia tietoja asiakkaillesi. Kuvaile tuotetta, jaa ilmoituksia tai toivota asiakkaat tervetulleiksi kauppaasi.</p>"
@@ -876,19 +913,9 @@
     "aspect_ratio_adjusted": "Säädetty joissakin pohjissa",
     "auto_open_cart_drawer": "Kun veto-ostoskori on käytössä, se avataan automaattisesti, kun tuote lisätään ostoskoriin.",
     "custom_liquid": "Luo vaativampia mukautuksia lisäämällä sovelluksen koodinpätkiä tai muuta koodia. [Lue lisää](https://shopify.dev/docs/api/liquid)",
-    "pills_usage": "Käyttökohteita käytetyt suodattimet, alennuskoodit ja hakuehdotukset"
-  },
-  "github": {
-    "announcement_bar": "[Github-ongelma](https://github.com/Shopify/horizon/issues/2987)",
-    "hero": "[Github-ongelma](https://github.com/Shopify/horizon/issues/2978)",
-    "marquee": "[Github-ongelma](https://github.com/Shopify/horizon/issues/2979)",
-    "pull_quote": "[Github-ongelma](https://github.com/Shopify/horizon/issues/2980)",
-    "media_with_content": "[Github-ongelma](https://github.com/Shopify/horizon/issues/2981)",
-    "alternating_content_rows": "[Github-ongelma](https://github.com/Shopify/horizon/issues/2982)",
-    "collection_list": "[Github-ongelma](https://github.com/Shopify/horizon/issues/2983)",
-    "product_list": "[Github-ongelma](https://github.com/Shopify/horizon/issues/2984)",
-    "featured_product": "[Github-ongelma](https://github.com/Shopify/horizon/issues/2985)",
-    "content_swimlane": "[Github-ongelma](https://github.com/Shopify/horizon/issues/2986)"
+    "pills_usage": "Käyttökohteita käytetyt suodattimet, alennuskoodit ja hakuehdotukset",
+    "applies_on_image_only": "Koskee vain kuvia",
+    "hover_effects": "Käytetään tuote- ja kokoelmakorteissa"
   },
   "categories": {
     "basic": "Basic",
@@ -900,7 +927,7 @@
     "layout": "Pohja",
     "links": "Linkit",
     "product": "Tuote",
-    "product_list": "Tuoteluettelo",
+    "product_list": "Esittelykokoelma",
     "banners": "Bannerit",
     "collections": "Kokoelmat",
     "custom": "Mukautettu",

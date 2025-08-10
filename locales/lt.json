@@ -27,51 +27,10 @@
       "error_heading": "Pakoreguokite toliau pateiktą informaciją:"
     },
     "unit_price": {
-      "per_item": {
-        "single": "{{price}} už kiekvieną",
-        "one": "{{price}} už {{count}} prekę",
-        "other": "{{price}} už {{count}} prekę (-es/-ių)",
-        "few": "{{price}} už {{count}} prekę (-es/-ių)",
-        "many": "{{price}} už {{count}} prekę (-es/-ių)"
-      },
-      "per_unit": {
-        "single": "{{price}}/{{unit}}",
-        "one": "{{price}}/{{count}} {{unit}}",
-        "other": "{{price}}/{{count}} {{unit}}",
-        "few": "{{price}}/{{count}} {{unit}}",
-        "many": "{{price}}/{{count}} {{unit}}"
-      },
-      "per_unit_accessibility": {
-        "single": "{{price}} už {{unit}}",
-        "one": "{{price}} už {{count}} {{unit}}",
-        "other": "{{price}} už {{count}} {{unit}}",
-        "few": "{{price}} už {{count}} {{unit}}",
-        "many": "{{price}} už {{count}} {{unit}}"
-      },
-      "unit": {
-        "mg": "mg",
-        "g": "g",
-        "kg": "kg",
-        "ml": "ml",
-        "cl": "cl",
-        "l": "l",
-        "m3": "m³",
-        "mm": "mm",
-        "cm": "cm",
-        "m": "m",
-        "m2": "m²",
-        "oz": "unc.",
-        "lb": "sv.",
-        "floz": "sk. unc.",
-        "pt": "pint.",
-        "qt": "kvart.",
-        "gal": "gal.",
-        "in": "col.",
-        "ft": "pėd.",
-        "yd": "jard.",
-        "ft2": "pėd.²",
-        "item": "prekė"
-      }
+      "per_item": {},
+      "per_unit": {},
+      "per_unit_accessibility": {},
+      "unit": {}
     }
   },
   "accessibility": {
@@ -93,7 +52,7 @@
     "search_results_count": "Rasti {{ count }} rezultatai (-ų) pagal užklausą „{{ query }}“",
     "search_results_no_results": "Nerasta jokių rezultatų pagal užklausą „{{ query }}“",
     "filters": "Filtrai",
-    "account": "Paskyra",
+    "account": "Atidaryti paskyros meniu",
     "cart": "Krepšelis",
     "cart_count": "Iš viso prekių krepšelyje",
     "filter_count": {
@@ -109,9 +68,17 @@
     "loading_product_recommendations": "Įkeliamos gaminių rekomendacijos",
     "discount": "Taikyti nuolaidos kodą",
     "discount_applied": "Pritaikytas nuolaidos kodas: {{ code }}",
-    "open_cart_drawer": "Atidaryti krepšelio skyrių",
+    "open_cart_drawer": "Atidaryti krepšelį",
     "inventory_status": "Atsargų būsena",
-    "pause_video": "Pristabdyti vaizdo įrašą"
+    "pause_video": "Pristabdyti vaizdo įrašą",
+    "find_country": "Rasti šalį",
+    "localization_region_and_language": "Atidaryti regiono ir kalbos parinkiklį",
+    "open_search_modal": "Atidaryti paiešką",
+    "decrease_quantity": "Sumažinti kiekį",
+    "increase_quantity": "Padidinti kiekį",
+    "rating": "Šio produkto vertinimas: {{ rating }} iš 5",
+    "quantity": "Kiekis",
+    "nested_product": "{{ product_title }} ({{ parent_title }})"
   },
   "actions": {
     "add_to_cart": "Įdėti į krepšelį",
@@ -150,7 +117,9 @@
     "apply": "Taikyti",
     "sign_in_options": "Kitos prisijungimo parinktys",
     "sign_up": "Prisiregistruoti",
-    "open_image_in_full_screen": "Atidaryti vaizdą per visą ekraną"
+    "open_image_in_full_screen": "Atidaryti vaizdą per visą ekraną",
+    "sort": "Rūšiuoti",
+    "show_all_options": "Rodyti visus variantus"
   },
   "content": {
     "reviews": "apžvalgos (-ų; -a)",
@@ -167,6 +136,7 @@
     "seller_note": "Specialūs nurodymai",
     "cart_subtotal": "Tarpinė suma",
     "discounts": "Nuolaidos",
+    "discount": "Nuolaida",
     "duties_and_taxes_included_shipping_at_checkout_with_policy_html": "Muito ir kiti mokesčiai įtraukti. Nuolaidos ir <a href=\"{{ link }}\">siuntimo išlaidos</a> apskaičiuojamos atsiskaitant.",
     "duties_and_taxes_included_shipping_at_checkout_without_policy": "Muito ir kiti mokesčiai įtraukti. Nuolaidos ir siuntimo išlaidos apskaičiuojamos atsiskaitant.",
     "taxes_included_shipping_at_checkout_with_policy_html": "Mokesčiai įtraukti. Nuolaidos ir <a href=\"{{ link }}\">siuntimo išlaidos</a> apskaičiuojamos atsiskaitant.",
@@ -227,7 +197,7 @@
     "featured_products": "Siūlomi gaminiai",
     "filters": "Filtrai",
     "no_products_found": "Nerasta jokių gaminių.",
-    "price_filter": "Didžiausia kaina yra {{ price }}",
+    "price_filter_html": "Didžiausia kaina yra {{ price }}",
     "use_fewer_filters_html": "Pabandykite naudoti mažiau filtrų arba <a class=\"{{ class }}\" href=\"{{ link }}\">išvalyti visus filtrus</a>.",
     "search": "Ieškoti",
     "search_results_no_results_check_spelling": "Jokių rezultatų pagal užklausą „{{ terms }}“. Patikrinkite rašybą arba vartokite kitą žodį ar frazę.",
@@ -265,7 +235,10 @@
       "many": "Liko {{ count }}"
     },
     "discount_code_error": "Jūsų krepšeliui nuolaidos kodo pritaikyti negalima",
-    "shipping_policy": "Siuntimo išlaidos apskaičiuojamos atsiskaitant."
+    "shipping_policy": "Siuntimo išlaidos apskaičiuojamos atsiskaitant.",
+    "shipping_discount_error": "Siuntimui taikomos nuolaidos rodomos atsiskaitant, įvedus adresą",
+    "powered_by": "Ši parduotuvė bus teikiama per platformą",
+    "store_owner_link_html": "Ar esate parduotuvės savininkas? <a href=\"{{ link }}\">Prisijunkite čia</a>"
   },
   "gift_cards": {
     "issued": {

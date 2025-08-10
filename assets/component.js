@@ -1,3 +1,4 @@
+import { DeclarativeShadowElement } from '@theme/critical';
 import { requestIdleCallback } from '@theme/utilities';
 
 /**
@@ -195,7 +196,20 @@ function registerEventListeners() {
   if (initialized) return;
   initialized = true;
 
-  const events = ['click', 'change', 'select', 'focus', 'blur', 'submit', 'input', 'keydown', 'keyup', 'toggle'];
+  const events = [
+    'click',
+    'change',
+    'select',
+    'focus',
+    'blur',
+    'submit',
+    'input',
+    'keydown',
+    'keyup',
+    'toggle',
+    'touchstart',
+    'touchend',
+  ];
   const shouldBubble = ['focus', 'blur'];
   const expensiveEvents = ['pointerenter', 'pointerleave'];
 
@@ -229,7 +243,9 @@ function registerEventListeners() {
         const value = element.getAttribute(attribute) ?? '';
         let [selector, method] = value.split('/');
         // Extract the last segment of the attribute value delimited by `?` or `/`
-        const data = value.match(/(?<=[\/\?][^\/\?]+)[\/\?][^\/\?]+$/)?.[0];
+        // Do not use lookback for Safari 16.0 compatibility
+        const matches = value.match(/([\/\?][^\/\?]+)([\/\?][^\/\?]+)$/);
+        const data = matches ? matches[2] : null;
         const instance = selector
           ? selector.startsWith('#')
             ? document.querySelector(selector)

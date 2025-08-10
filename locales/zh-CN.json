@@ -27,45 +27,10 @@
       "error_heading": "请调整以下内容："
     },
     "unit_price": {
-      "per_item": {
-        "single": "单价为 {{price}}",
-        "one": "{{count}} 件商品为 {{price}}",
-        "other": "{{count}} 件商品为 {{price}}"
-      },
-      "per_unit": {
-        "single": "{{price}}/{{unit}}",
-        "one": "{{price}}/{{count}}{{unit}}",
-        "other": "{{price}}/{{count}}{{unit}}"
-      },
-      "per_unit_accessibility": {
-        "single": "{{price}}/{{unit}}",
-        "one": "{{price}}/{{count}}{{unit}}",
-        "other": "{{price}}/{{count}}{{unit}}"
-      },
-      "unit": {
-        "mg": "毫克",
-        "g": "克",
-        "kg": "千克",
-        "ml": "毫升",
-        "cl": "厘升",
-        "l": "升",
-        "m3": "立方米",
-        "mm": "毫米",
-        "cm": "厘米",
-        "m": "米",
-        "m2": "平方米",
-        "oz": "盎司",
-        "lb": "磅",
-        "floz": "液量盎司",
-        "pt": "品脱",
-        "qt": "夸脱",
-        "gal": "加仑",
-        "in": "英寸",
-        "ft": "英尺",
-        "yd": "码",
-        "ft2": "平均英尺",
-        "item": "商品"
-      }
+      "per_item": {},
+      "per_unit": {},
+      "per_unit_accessibility": {},
+      "unit": {}
     }
   },
   "accessibility": {
@@ -87,7 +52,7 @@
     "search_results_count": "找到“{{ query }}”的 {{ count }} 条搜索结果",
     "search_results_no_results": "未找到“{{ query }}”的相关结果",
     "filters": "筛选条件",
-    "account": "账户",
+    "account": "打开账户菜单",
     "cart": "购物车",
     "cart_count": "购物车中的商品总数",
     "filter_count": {
@@ -101,9 +66,17 @@
     "loading_product_recommendations": "加载产品推荐",
     "discount": "应用折扣码",
     "discount_applied": "已应用折扣码：{{ code }}",
-    "open_cart_drawer": "打开购物车抽屉",
+    "open_cart_drawer": "打开购物车",
     "inventory_status": "库存状态",
-    "pause_video": "暂停视频"
+    "pause_video": "暂停视频",
+    "localization_region_and_language": "打开区域和语言选择器",
+    "open_search_modal": "打开搜索",
+    "find_country": "查找国家/地区",
+    "decrease_quantity": "减少数量",
+    "increase_quantity": "增加数量",
+    "quantity": "数量",
+    "rating": "此产品的评分是 {{ rating }}/5",
+    "nested_product": "{{ product_title }}（{{ parent_title }}）"
   },
   "actions": {
     "add_to_cart": "添加到购物车",
@@ -140,7 +113,9 @@
     "apply": "应用",
     "sign_in_options": "其他登录选项",
     "sign_up": "注册",
-    "open_image_in_full_screen": "全屏打开图片"
+    "open_image_in_full_screen": "全屏打开图片",
+    "sort": "排序",
+    "show_all_options": "显示所有选项"
   },
   "content": {
     "reviews": "评价",
@@ -157,6 +132,7 @@
     "seller_note": "特殊说明",
     "cart_subtotal": "小计",
     "discounts": "折扣",
+    "discount": "折扣",
     "duties_and_taxes_included_shipping_at_checkout_with_policy_html": "已含关税和税费。结账时计算折扣和<a href=\"{{ link }}\">运费</a>。",
     "duties_and_taxes_included_shipping_at_checkout_without_policy": "已含关税和税费。结账时计算折扣和运费。",
     "taxes_included_shipping_at_checkout_with_policy_html": "已含税费。结账时计算折扣和<a href=\"{{ link }}\">运费</a>。",
@@ -216,7 +192,7 @@
     "price_from": "{{ price }} 起",
     "use_fewer_filters_html": "尝试减少使用的筛选条件数量，或<a class=\"{{ class }}\" href=\"{{ link }}\">清除所有筛选条件</a>。",
     "filters": "筛选条件",
-    "price_filter": "最高价格为 {{ price }}",
+    "price_filter_html": "最高价格为 {{ price }}",
     "blog_details_separator": "|",
     "read_more": "阅读详细内容…",
     "account_title": "账户",
@@ -247,7 +223,12 @@
     "inventory_low_stock_show_count": {
       "one": "剩余 {{ count }}",
       "other": "剩余 {{ count }}"
-    }
+    },
+    "shipping_discount_error": "添加地址后，结账时会显示运费折扣",
+    "discount_code_error": "折扣码无法应用于您的购物车",
+    "shipping_policy": "结账时计算运费。",
+    "powered_by": "此商店依托",
+    "store_owner_link_html": "您是否为店主？<a href=\"{{ link }}\">在此处登录</a>"
   },
   "gift_cards": {
     "issued": {
@@ -265,14 +246,18 @@
   },
   "placeholders": {
     "password": "密码",
-    "search": "搜索"
+    "search": "搜索",
+    "product_title": "产品标题",
+    "collection_title": "产品系列标题"
   },
   "products": {
     "product": {
       "add_to_cart": "添加到购物车",
       "added_to_cart": "添加到购物车",
       "adding_to_cart": "正在添加...",
-      "add_to_cart_error": "添加到购物车时出错"
+      "add_to_cart_error": "添加到购物车时出错",
+      "sold_out": "售罄",
+      "unavailable": "不可售"
     }
   },
   "fields": {

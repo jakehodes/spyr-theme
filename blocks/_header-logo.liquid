@@ -1,6 +1,7 @@
 
 
 {% liquid
+  assign block_settings = block.settings
   assign use_inverse_logo = false
 
   if section.settings.enable_transparent_header_home and template.name == 'index' and section.settings.home_color_scheme == 'inverse'
@@ -25,56 +26,57 @@
   based on the .header[transparent] selector
 {% endcomment %}
 <a
-  {% if template.name == 'index' and block.settings.hide_logo_on_home_page %}
+  {% if template.name == 'index' and block_settings.hide_logo_on_home_page %}
     data-hidden-on-home-page
   {% endif %}
-  href="/"
+  href="{{ routes.root_url }}"
   class="size-style spacing-style header-logo"
   style="
-    {% render 'size-style', settings: block.settings %}
-    {% render 'spacing-style', settings: block.settings %}
+    {% render 'size-style', settings: block_settings %}
+    {% render 'spacing-style', settings: block_settings %}
     --font-family: var(--font-body--family);
     --font-style: var(--font-body--style);
     --font-weight: 600;
   "
   {{ block.shopify_attributes }}
 >
+  {% liquid
+    assign logo_width = block_settings.custom_height | times: settings.logo.aspect_ratio | ceil
+    assign logo_width_mobile = block_settings.custom_height_mobile | times: settings.logo.aspect_ratio | ceil
+    assign inverse_logo_width = block_settings.custom_height | times: inverse_logo.aspect_ratio | ceil
+    assign inverse_logo_width_mobile = block_settings.custom_height_mobile | times: inverse_logo.aspect_ratio | ceil
+    assign logo_style = '--header-logo-image-width: ' | append: logo_width | append: 'px;' | append: '--header-logo-image-width-mobile: ' | append: logo_width_mobile | append: 'px; --header-logo-image-height: ' | append: block_settings.custom_height | append: 'px; --header-logo-image-height-mobile: ' | append: block_settings.custom_height_mobile | append: 'px;'
+    assign inverse_logo_style = '--header-logo-image-width: ' | append: inverse_logo_width | append: 'px;' | append: '--header-logo-image-width-mobile: ' | append: inverse_logo_width_mobile | append: 'px; --header-logo-image-height: ' | append: block_settings.custom_height | append: 'px; --header-logo-image-height-mobile: ' | append: block_settings.custom_height_mobile | append: 'px;'
+  %}
+
   <span
-    class="header-logo__original"
+    class="header-logo__image-container header-logo__image-container--original"
     data-testid="header-logo"
   >
     {% render 'image',
       image: settings.logo,
       class: 'header-logo__image',
-      height: block.settings.custom_height,
-      text_fallback: shop.name
+      height: block_settings.custom_height,
+      text_fallback: shop.name,
+      style: logo_style
     %}
   </span>
 
   {% if use_inverse_logo %}
     <span
-      class="header-logo__inverse"
+      class="header-logo__image-container header-logo__image-container--inverse"
       data-testid="header-logo-inverse"
     >
       {% render 'image',
         image: inverse_logo,
         class: 'header-logo__image',
-        height: block.settings.custom_height,
-        text_fallback: shop.name
+        height: block_settings.custom_height,
+        text_fallback: shop.name,
+        style: inverse_logo_style
       %}
     </span>
   {% endif %}
 </a>
-
-<style>
-  .header-logo__image {
-    --header-logo-image-height: {{ block.settings.custom_height_mobile }}px;
-
-    @media screen and (width >= 750px) {
-      --header-logo-image-height: {{ block.settings.custom_height }}px;
-    }
-  }
-</style>
 
 {% stylesheet %}
   .header-logo {
@@ -104,11 +106,11 @@
       }
     }
 
-    @media screen and (width < 750px) {
+    @media screen and (max-width: 749px) {
       padding: 0;
     }
 
-    @media screen and (width >= 750px) {
+    @media screen and (min-width: 750px) {
       flex-shrink: 0;
     }
 
@@ -118,17 +120,21 @@
   }
 
   .header-logo__image {
-    height: var(--header-logo-image-height);
     object-fit: contain;
-    /* For Safari with SVG logos */
-    width: auto;
+    height: var(--header-logo-image-height-mobile);
+    width: var(--header-logo-image-width-mobile);
+
+    @media screen and (min-width: 750px) {
+      height: var(--header-logo-image-height);
+      width: var(--header-logo-image-width);
+    }
   }
 
-  .header-logo:has(.header-logo__inverse) .header-logo__original {
+  .header-logo:has(.header-logo__image-container--inverse) .header-logo__image-container--original {
     display: var(--header-logo-display, block);
   }
 
-  .header-logo__inverse {
+  .header-logo__image-container--inverse {
     display: var(--header-logo-inverse-display, none);
   }
 {% endstylesheet %}

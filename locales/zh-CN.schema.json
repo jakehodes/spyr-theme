@@ -9,6 +9,7 @@
  */
 {
   "names": {
+    "404": "404",
     "borders": "边框",
     "collapsible_row": "可折叠行",
     "colors": "颜色",
@@ -49,7 +50,7 @@
     "contact_form": "联系表",
     "featured_product": "产品亮点",
     "icons_with_text": "带文本的图标",
-    "product_list": "产品列表",
+    "product_list": "精选系列",
     "spacer": "分隔区",
     "alternating_content_rows": "交替行",
     "accelerated_checkout": "快捷结账",
@@ -124,7 +125,6 @@
     "search_input": "搜索输入",
     "search_results": "搜索结果",
     "read_only": "只读",
-    "404": "404",
     "collection_title": "产品系列标题",
     "collections_bento": "产品系列列表：Bento",
     "faq_section": "常见问题解答",
@@ -153,7 +153,6 @@
     "editorial": "编辑样式布局",
     "editorial_jumbo_text": "编辑样式布局：巨型文本",
     "hero_marquee": "主页横幅：选取框",
-    "hero_large_logo": "主页横幅：大 logo",
     "input_fields": "输入字段",
     "local_pickup": "到店取货",
     "marquee_section": "选取框",
@@ -163,14 +162,17 @@
     "policy_list": "政策链接",
     "prices": "价格",
     "product_list_button": "查看全部按钮",
-    "products_carousel": "产品列表：轮播",
-    "products_editorial": "产品列表：编辑",
-    "products_grid": "产品列表：网格",
+    "products_carousel": "精选系列：轮播",
+    "products_editorial": "精选系列：编辑",
+    "products_grid": "精选系列：网格",
     "product_inventory": "产品库存",
     "social_link": "社交媒体链接",
     "split_showcase": "拆分展示",
     "variant_pickers": "多属性选择器",
-    "pills": "椭圆形框"
+    "pills": "椭圆形框",
+    "large_logo": "大 logo",
+    "description": "描述",
+    "featured_image": "配图"
   },
   "settings": {
     "alignment": "对齐方式",
@@ -487,12 +489,20 @@
     "show_pickup_availability": "显示取货服务提供情况",
     "show_search": "显示搜索",
     "text_label_case": "文本标签大小写格式",
-    "transition_to_main_product": "产品卡转换",
+    "transition_to_main_product": "产品卡到产品页面转换",
     "use_inverse_logo": "使用反转色 logo",
     "vertical_padding": "垂直内边距",
     "visibility": "可见性",
     "product_corner_radius": "产品圆角半径",
-    "card_corner_radius": "卡片圆角半径"
+    "card_corner_radius": "卡片圆角半径",
+    "blurred_reflection": "模糊的倒影",
+    "reflection_opacity": "倒影不透明度",
+    "show_second_image_on_hover": "在悬停时显示第二张图片",
+    "media": "媒体文件",
+    "product_card_carousel": "显示轮播",
+    "media_fit": "媒体文件适应",
+    "scroll_speed": "下次公告时间",
+    "show_powered_by_shopify": "显示\"由 Shopify 提供技术支持\""
   },
   "options": {
     "adapt_to_image": "适应图片",
@@ -849,7 +859,25 @@
     "product_page": "产品页面",
     "text": "文本",
     "thumbnails": "缩略图",
-    "visibility": "可见性"
+    "visibility": "可见性",
+    "app_required_for_ratings": "需要通过应用来进行产品评分。[了解详情](https://help.shopify.com/manual/apps)",
+    "icon": "图标",
+    "manage_store_name": "[管理商店名称](/admin/settings/general?edit=storeName)",
+    "resource_reference_collection_card": "显示父分区的产品系列",
+    "resource_reference_collection_card_image": "显示父产品系列的图片",
+    "resource_reference_collection_title": "显示父产品系列的标题",
+    "resource_reference_product": "自动连接到父产品",
+    "resource_reference_product_card": "显示父分区的产品",
+    "resource_reference_product_inventory": "显示父产品的库存",
+    "resource_reference_product_price": "显示父产品的价格",
+    "resource_reference_product_recommendations": "显示基于父产品的推荐",
+    "resource_reference_product_review": "显示父产品的评论",
+    "resource_reference_product_swatches": "显示父产品的样本",
+    "resource_reference_product_title": "显示父产品的标题",
+    "resource_reference_product_variant_picker": "显示父产品的多属性",
+    "resource_reference_product_media": "显示父产品的媒体文件",
+    "product_media": "产品媒体文件",
+    "section_link": "分区链接"
   },
   "html_defaults": {
     "share_information_about_your": "<p>与客户分享有关您品牌的信息。描述产品、发布公告或欢迎客户访问您的商店。</p>"
@@ -887,19 +915,8 @@
     "auto_open_cart_drawer": "启用后，当产品添加到购物车时，购物车抽屉会自动打开。",
     "custom_liquid": "添加应用代码片段或其他代码以创建高级自定义。[详细了解](https://shopify.dev/docs/api/liquid)",
     "hover_effects": "应用于产品和产品系列卡",
-    "pills_usage": "用于应用的筛选条件、折扣码和搜索建议"
-  },
-  "github": {
-    "announcement_bar": "[Github 问题](https://github.com/Shopify/horizon/issues/2987)",
-    "hero": "[Github 问题](https://github.com/Shopify/horizon/issues/2978)",
-    "marquee": "[Github 问题](https://github.com/Shopify/horizon/issues/2979)",
-    "pull_quote": "[Github 问题](https://github.com/Shopify/horizon/issues/2980)",
-    "media_with_content": "[Github 问题](https://github.com/Shopify/horizon/issues/2981)",
-    "alternating_content_rows": "[Github 问题](https://github.com/Shopify/horizon/issues/2982)",
-    "collection_list": "[Github 问题](https://github.com/Shopify/horizon/issues/2983)",
-    "product_list": "[Github 问题](https://github.com/Shopify/horizon/issues/2984)",
-    "featured_product": "[Github 问题](https://github.com/Shopify/horizon/issues/2985)",
-    "content_swimlane": "[Github 问题](https://github.com/Shopify/horizon/issues/2986)"
+    "pills_usage": "用于应用的筛选条件、折扣码和搜索建议",
+    "applies_on_image_only": "仅适用于图像"
   },
   "categories": {
     "basic": "Basic",
@@ -911,7 +928,7 @@
     "layout": "布局",
     "links": "链接",
     "product": "产品",
-    "product_list": "产品列表",
+    "product_list": "精选系列",
     "banners": "条幅",
     "collections": "产品系列",
     "custom": "自定义",
